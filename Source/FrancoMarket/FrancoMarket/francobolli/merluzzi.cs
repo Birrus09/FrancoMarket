@@ -16,7 +16,7 @@ namespace merluzzi
         public string Nome;
         public float lunghezza;
         public float peso;
-        public float omega3; //growth rate 0.7 - 0.85
+        public float omega3; //growth rate 0.7 - 0.9
         public int numerator;
         public int lvl;
         public int xptresh;
@@ -44,7 +44,7 @@ namespace merluzzi
         public void DetStats(){
             hpmax = (int)(log((lvl * lvl + 1)*log(lvl*lvl))*3.6f) * peso;
             if (hpmax < 3) hpmax = 3;
-            xptresh =  (int)(pow(lvl, 2.7 / (10 - omega3 * 10)) * 10 + 100);
+            xptresh =  (int)(pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
             atk = (int)(0.5 * (lunghezza / (abs(lunghezza) + 10) + 1)) * lunghezza;
             return;
         }
