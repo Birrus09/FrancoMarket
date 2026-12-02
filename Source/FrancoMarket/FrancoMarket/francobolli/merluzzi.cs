@@ -16,7 +16,7 @@ namespace merluzzi
         public string Nome;
         public float lunghezza;
         public float peso;
-        public float omega3; //growth rate 0.7 - 0.9
+        public float omega3; //growth rate -0.1 - 0.7
         public int numerator;
         public int lvl;
         public int xptresh;
