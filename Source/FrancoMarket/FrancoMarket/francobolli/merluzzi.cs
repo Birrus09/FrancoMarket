@@ -6,6 +6,11 @@ using System.Threading.Tasks;
 
 namespace merluzzi
 {
+    public class Mossa{
+
+    }
+
+
     public class Merluzzo
     {
         public string Nome;
@@ -19,8 +24,9 @@ namespace merluzzi
         public int hpmax;
         public int hp;
         public int atk;
+        public List<Mossa> mosse;
 
-        public Merluzzo(string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0)
+        public Merluzzo(string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0, List<Mossa> mosse = new List<Mossa>())
         {
             Nome = nome;
             this.lunghezza = lunghezza;
@@ -33,7 +39,7 @@ namespace merluzzi
             this.hpmax = hpmax;
             this.hp = hpmax;
             this.atk = atk;
-
+            this.mosse = mosse;
         }
         public void DetStats(){
             hpmax = (int)(log(lvl * lvl + 1)*log(lvl*lvl)*3.6f) * peso;
