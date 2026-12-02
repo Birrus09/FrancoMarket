@@ -45,7 +45,7 @@ namespace merluzzi
             hpmax = (int)(log((lvl * lvl + 1)*log(lvl*lvl))*3.6f) * peso;
             if (hpmax < 3) hpmax = 3;
             xptresh =  (int)(pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
-            atk = (int)(0.5 * (lunghezza / (abs(lunghezza) + 10) + 1)) * lunghezza;
+            atk = (int)(lunghezza / (abs(lunghezza) + 10) + 1) * lunghezza;
             return;
         }
         private void LevelUp(){
