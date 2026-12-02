@@ -1,6 +1,58 @@
-﻿using FrancoMarket;
-using Merkuzzi;
+using FrancoMarket;
+using Merluzzi;
 using System;
+
+
+
+namespace Combat{
+    public class Squad{
+        public List<Merluzzo> Merluzzi; 
+        public string name;
+        public Squad(string name, List<Merluzzo> merluzzi = {null, null, null})
+        {
+            this.name = name;
+            this.Merluzzi = merluzzi;
+        }
+        public void SwapMerluzzo(int index1, int index2)
+        {
+            Merluzzo temp = Merluzzi[index1];
+            Merluzzi[index1] = Merluzzi[index2];
+            Merluzzi[index2] = temp;
+        }
+        public Merluzzo AddMerluzzo(Merluzzo merluzzo, int index)
+        {
+            Merluzzo merluzzot = Merluzzi[index];
+            Merluzzi[index] = merluzzo;
+            return merluzzot;
+            //returns the swapped merluzzo
+        }
+        public void RemoveMerluzzo(int index)
+        {
+            Merluzzo merluzzot = Merluzzi[index];
+            Merluzzi[index] = null;
+            return merluzzot;
+        }
+    }
+
+
+    public class Game
+    {
+        public Squad Squad1;
+        public Squad Squad2;
+        public int Winner;
+        public Game(Squad squad1, Squad squad2)
+        {
+            this.Squad1 = squad1;
+            this.Squad2 = squad2;
+            this.Winner = 0;
+        }
+
+        
+    }
+}
+
+
+
 
 namespace Market
 {
