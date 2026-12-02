@@ -18,8 +18,9 @@ namespace merluzzi
         public int xp;
         public int hpmax;
         public int hp;
+        public int atk;
 
-        public Merluzzo(string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0)
+        public Merluzzo(string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0)
         {
             Nome = nome;
             this.lunghezza = lunghezza;
@@ -31,12 +32,14 @@ namespace merluzzi
             this.xp = xp;
             this.hpmax = hpmax;
             this.hp = hpmax;
+            this.atk = atk;
 
         }
         public void DetStats(){
             hpmax = (int)(log(lvl * lvl + 1)*log(lvl*lvl)*3.6f) * peso;
             if (hpmax < 3) hpmax = 3;
             xptresh =  (int)(pow(lvl, 2.7 / (10 - omega3 * 10)) * 10 + 100);
+            atk = (int)(0.5 * (x / (abs(x) + 10) + 1));
             return;
         }
         private void LevelUp(){
