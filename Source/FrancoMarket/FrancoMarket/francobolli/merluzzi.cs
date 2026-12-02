@@ -11,7 +11,7 @@ namespace merluzzi
         public string Nome;
         public float lunghezza;
         public float peso;
-        public float omega3; //growth rate 0.0 - 0.5
+        public float omega3; //growth rate 0.7 - 0.85
         public int numerator;
         public int lvl;
         public int xptresh;
@@ -52,7 +52,5 @@ namespace merluzzi
             hp = hpmax;
             return;
         }
-
-
     }
 }
