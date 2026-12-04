@@ -8,7 +8,7 @@ namespace Combat{
     public class Squad{
         public List<Merluzzo> Merluzzi; 
         public string name;
-        public Squad(string name, List<Merluzzo> merluzzi = new List<Merluzzo>())
+        public Squad(string name, List<Merluzzo> merluzzi)
         {
             this.name = name;
             this.Merluzzi = merluzzi;
@@ -26,7 +26,7 @@ namespace Combat{
             return merluzzot;
             //returns the swapped merluzzo
         }
-        public void RemoveMerluzzo(int index)
+        public Merluzzo RemoveMerluzzo(int index)
         {
             Merluzzo merluzzot = Merluzzi[index];
             Merluzzi[index] = null;
@@ -136,7 +136,7 @@ namespace Market
 
     public static class ELO
     {
-        public void UpdateELO(ref Utente winner, ref Utente loser, int draw = 0)
+        public void UpdateELO(ref Utente winner, ref Utente loser, bool draw = 0)
         {
             int K = 32;
             if (loser.ELO > 1400 && winner.ELO > 1400)
@@ -157,7 +157,7 @@ namespace Market
 
 
 
-    public class Market
+    public class FMarket
     {
         public List<Utente> Players;
         public List<Utente> Active_Players;
@@ -174,11 +174,11 @@ namespace Market
             return (index, index - 1);
         }
 
-        public Game(int p1, int p2)
+        public void Game(int p1, int p2)
         {
             int winner = 0;
-            &Utente P1 = Active_Players[p1];
-            &Utente P2 = Active_Players[p2];
+            Utente P1 = Active_Players[p1];
+            Utente P2 = Active_Players[p2];
 
             //game
 
