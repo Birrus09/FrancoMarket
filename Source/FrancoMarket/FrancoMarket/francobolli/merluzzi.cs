@@ -42,6 +42,7 @@ namespace merluzzi
         public int hp;
         public int atk;
         public List<Mossa> mosse;
+        public bool isBaccala = false;
 
         public Merluzzo(string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0, List<Mossa> mosse = new List<Mossa>())
         {

@@ -39,12 +39,28 @@ namespace Combat{
     {
         public Squad Squad1;
         public Squad Squad2;
+        
+        // 0    1      2
+        //    3     4      5
+        //index of merluzzi
+
+        public List<Merluzzo> PriorityQueue = new List<Merluzzo>();
         public int Winner;
-        public Game(Squad squad1, Squad squad2)
+        public Game(Utente u1, Utente u2)
         {
-            this.Squad1 = squad1;
-            this.Squad2 = squad2;
+            this.Squad1 = u1.squadra;
+            this.Squad2 = u2.squadra;
             this.Winner = 0;
+            int squad1alive = Squad1.Merluzzi.Count();
+            int squad2alive = Squad2.Merluzzi.Count();
+            while (squad1alive > 0 && squad2alive > 0)
+            {
+                for (int i = 0; i < Squad1.Merluzzi.Count(); i++){
+                    
+                }
+            }
+
+            
         }
 
         
@@ -61,18 +77,20 @@ namespace Market
         public int ELO;
         public List<Merluzzo> Merluzzi;
         public Collezione Collezione;
+        public Squad squadra;
 
-        public Utente(int ELO = 400, List<Merluzzo> merluzzi = {}, Collezione Collezione = new Collezione())
+        public Utente(int ELO = 400, List<Merluzzo> merluzzi = {}, Collezione Collezione = new Collezione(), Squad squadra = new Squad("default"))
         {
             this.ELO = ELO;
             this.Merluzzi = merluzzi;
             this.Collezione = Collezione;
+            this.squadra = squadra;
         }
         
         public string GetInput()
         {
             string input;
-            input = Console.readline()
+            input = Console.ReadLine();
             return input;
         }
        
@@ -84,9 +102,10 @@ namespace Market
     public class AI : Utente
     {
 
-        public string GetInput()
+        public string GetInput(Merluzzo merluzzo)
         {
-            return "scissors";
+            //process merluzzo and return index of used move and vector of targets;
+            return "0,{0}"
         }
 
     }
