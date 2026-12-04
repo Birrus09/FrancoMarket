@@ -31,7 +31,7 @@ namespace FrancoMarket
             {
                 Panel pee = new Panel { Size = new Size(500, 70), BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(5), BackColor = Color.White };
 
-                Label abel = new Label { Text = $"Saluta il merluzzo N. {m.numerator}, si chiama {m.Nome}, pesa {m.peso} kg ed è lungo {m.lunghezza} cm", AutoSize = true, Location = new Point(10, 25), Font = new Font("Arial", 10) };
+                Label abel = new Label { Text = $"Saluta il merluzzo N. {m.numerator}, si chiama {m.Nome}, pesa {m.peso} kg ed Ã¨ lungo {m.lunghezza} cm", AutoSize = true, Location = new Point(10, 25), Font = new Font("Arial", 10) };
 
                 pee.Controls.Add(abel);
                 flowLayoutPanel1.Controls.Add(pee);
@@ -42,11 +42,12 @@ namespace FrancoMarket
         {
             if (req == 0 && !string.IsNullOrEmpty(nome) && lunghezza > 0 && peso > 0)
             {
-                banco.merluzzi.Add(new Merluzzo(nome, lunghezza, peso, banco.merluzzi.Count + 1));
+                banco.merluzzi.Add(new Merluzzo(new List<Mossa>(), nome, lunghezza, peso, 0.5f, banco.merluzzi.Count + 1, 1));
+                //placeholder
             }
             else if (req > 0 && req <= banco.merluzzi.Count && !string.IsNullOrEmpty(nome) && lunghezza > 0 && peso > 0)
             {
-                banco.merluzzi[req - 1].updateData(nome, lunghezza, peso, req);
+                banco.merluzzi[req - 1].updateData(nome, lunghezza, peso, req, 0.5f);
             }
             //remove merluzzo
             else if (req > 0 && req <= banco.merluzzi.Count && string.IsNullOrEmpty(nome) && lunghezza == 0 && peso == 0)
@@ -119,7 +120,7 @@ namespace FrancoMarket
                                 string nome = parts[1];
                                 float lunghezza = float.Parse(parts[2]);
                                 float peso = float.Parse(parts[3]);
-                                banco.merluzzi.Add(new Merluzzo(nome, lunghezza, peso, n));
+                                banco.merluzzi.Add(new Merluzzo(new List<Mossa>(), nome, lunghezza, peso, 1.0f, n, 1));
                             }
                         }
                     }
