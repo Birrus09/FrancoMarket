@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,7 +15,7 @@ namespace merluzzi
         public List<string> status;
 
 
-        public Mossa(string name, int type, float accuracy, float power, List<string> status = new List<string>())
+        public Mossa(string name, int type, float accuracy, float power, List<string> status)
         {
             this.name = name;
             this.type = type;
@@ -44,7 +44,7 @@ namespace merluzzi
         public List<Mossa> mosse;
         public bool isBaccala = false;
 
-        public Merluzzo(string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0, List<Mossa> mosse = new List<Mossa>())
+        public Merluzzo(List<Mossa> mosse, string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0)
         {
             Nome = nome;
             this.lunghezza = lunghezza;
@@ -60,10 +60,10 @@ namespace merluzzi
             this.mosse = mosse;
         }
         public void DetStats(){
-            hpmax = (int)(Math.Log((lvl * lvl + 1)*Math.Log(lvl*lvl))*3.6f) * peso;
+            hpmax = (int)((Math.Log((lvl * lvl + 1)*Math.Log(lvl*lvl))*3.6f) * peso);
             if (hpmax < 3) hpmax = 3;
             xptresh =  (int)(Math.Pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
-            atk = (int)(lunghezza / (Math.Abs(lunghezza) + 10) + 1) * lunghezza;
+            atk = (int)((lunghezza / (Math.Abs(lunghezza) + 10) + 1) * lunghezza);
             return;
         }
         private void LevelUp(){
@@ -81,7 +81,7 @@ namespace merluzzi
         }
     }
     public static class Utility{
-        public List<Mossa> ParseMoveFile(string filename){
+        public static List<Mossa> ParseMoveFile(string filename){
             List<Mossa> ret = new List<Mossa>();
             string[] lines = System.IO.File.ReadAllLines(filename);
             foreach (string line in lines){
@@ -99,7 +99,7 @@ namespace merluzzi
             return ret;
         }
 
-        public List<Merluzzo> ParseMerluzzoFile(string filename, List<Mossa> moves){
+        public static List<Merluzzo> ParseMerluzzoFile(string filename, List<Mossa> moves){
             List<Merluzzo> ret = new List<Merluzzo>();
             string[] lines = System.IO.File.ReadAllLines(filename);
             foreach (string line in lines){
@@ -122,7 +122,7 @@ namespace merluzzi
             return ret;
         }
 
-        public void SaveMerluzzoFile(string filename, List<Merluzzo> merluzzos){
+        public static void SaveMerluzzoFile(string filename, List<Merluzzo> merluzzos){
             List<string> lines = new List<string>();
             foreach (Merluzzo m in merluzzos){
                 string line = $"{m.Nome},{m.lunghezza},{m.peso},{m.omega3},{m.numerator},{m.hpmax}";
@@ -134,7 +134,7 @@ namespace merluzzi
             System.IO.File.WriteAllLines(filename, lines);
         }
 
-        public void SaveMoveFile(string filename, List<Mossa> moves){
+        public static void SaveMoveFile(string filename, List<Mossa> moves){
             List<string> lines = new List<string>();
             foreach (Mossa m in moves){
                 string line = $"{m.name},{m.type},{m.accuracy},{m.power}";
