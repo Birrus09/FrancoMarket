@@ -4,7 +4,7 @@ using System;
 
 
 
-namespace Combat{
+namespace Market{
     public class Squad{
         public List<Merluzzo> Merluzzi; 
         public string name;
@@ -32,7 +32,7 @@ namespace Combat{
             Merluzzi[index] = null;
             return merluzzot;
         }
-    }
+
 
 
     public class Game
@@ -87,13 +87,6 @@ namespace Combat{
 
         
     }
-}
-
-
-
-
-namespace Market
-{
     public class Utente
     {
         public int ELO;
