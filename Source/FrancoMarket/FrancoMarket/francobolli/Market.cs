@@ -5,7 +5,8 @@ using System;
 
 
 
-namespace Market{
+namespace Market
+{
     public class Squad
     {
         public List<Merluzzo> Merluzzi;
@@ -42,15 +43,15 @@ namespace Market{
         public Collezione Collezione;
         public Squad squadra;
 
-        public Utente(int ELO = 400, List<Merluzzo> merluzzi, Collezione Collezione = new Collezione(), Squad squadra = new Squad("default"))
+        public Utente(List<Merluzzo> merluzzi, Collezione Collezione, Squad squadra, int ELO = 400)
         {
             this.ELO = ELO;
             this.Merluzzi = merluzzi;
             this.Collezione = Collezione;
             this.squadra = squadra;
         }
-        
-        public string GetInput()
+
+        public string GetInput(Merluzzo merluzzo)
         {
             string input;
             input = Console.ReadLine();
@@ -62,8 +63,9 @@ namespace Market{
 
         public string GetInput(Merluzzo merluzzo)
         {
+            //overloaded function for AI
             //process merluzzo and return index of used move and vector of targets;
-            return "0,{0}"
+            return "0,{0}";
         }
 
     }
@@ -92,16 +94,18 @@ namespace Market{
             {
 
                 turn++;
-                for (int i = 0; i < Squad1.Merluzzi.Count(); i++){
+                for (int i = 0; i < Squad1.Merluzzi.Count(); i++)
+                {
                     string input = u1.GetInput(Squad1.Merluzzi[i]);
                     //parse moves and apply
 
                 }
-                for (int i = 0; i < Squad2.Merluzzi.Count(); i++){
+                for (int i = 0; i < Squad2.Merluzzi.Count(); i++)
+                {
                     string input = u2.GetInput(Squad2.Merluzzi[i]);
                     //parse moves and apply
                 }
-            
+
 
                 if (squad1alive == 0)
                 {
@@ -111,15 +115,16 @@ namespace Market{
                 {
                     Winner = 1;
                 }
-                else if (turn > 100){
+                else if (turn > 100)
+                {
                     Winner = 0;
                 }
             }
 
-            
+
         }
 
-        
+
     }
 
 
@@ -134,13 +139,14 @@ namespace Market{
             }
             float EvaluationA = 1 / (1 + pow(10, (winner.ELO - loser.ELO) / 400));
             float EvaluationB = 1 / (1 + pow(10, (loser.ELO - winner.ELO) / 400));
-            if (draw){
-                winner.ELO += K * (0.5f - EvaluationA);
-                loser.ELO += K * (0.5f - EvaluationB);
+            if (draw)
+            {
+                winner.ELO += (int)(K * (0.5f - EvaluationA));
+                loser.ELO += (int)(K * (0.5f - EvaluationB));
                 return;
             }
-            winner.ELO += K * (1 - EvaluationA);
-            loser.ELO += K * (0 - EvaluationB);
+            winner.ELO += (int)(K * (1 - EvaluationA));
+            loser.ELO += (int)(K * (0 - EvaluationB));
         }
     }
 
@@ -150,13 +156,14 @@ namespace Market{
     {
         public List<Utente> Players;
         public List<Utente> Active_Players;
-        
+
 
         public (int, int) Matchup(ref Utente p1)
         {
             Active_Players.Sort((a, b) => b.ELO.CompareTo(a.ELO));
             int index = Active_Players.FindIndex(p => p == p1);
-            if (index == 0){
+            if (index == 0)
+            {
                 return (index, index + 1);
 
             }
@@ -183,7 +190,8 @@ namespace Market{
                 ELO.UpdateELO(ref P2, ref P1);
 
             }
-            else{
+            else
+            {
                 ELO.UpdateELO(ref P2, ref P1, 1);
             }
         }
