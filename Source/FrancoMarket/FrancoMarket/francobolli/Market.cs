@@ -39,7 +39,7 @@ namespace Combat{
     {
         public Squad Squad1;
         public Squad Squad2;
-        
+
         // 0    1      2
         //    3     4      5
         //index of merluzzi
@@ -48,6 +48,7 @@ namespace Combat{
         public int Winner;
         public Game(Utente u1, Utente u2)
         {
+            int turn = 0;
             this.Squad1 = u1.squadra;
             this.Squad2 = u2.squadra;
             this.Winner = 0;
@@ -55,8 +56,29 @@ namespace Combat{
             int squad2alive = Squad2.Merluzzi.Count();
             while (squad1alive > 0 && squad2alive > 0)
             {
+
+                turn++;
                 for (int i = 0; i < Squad1.Merluzzi.Count(); i++){
-                    
+                    string input = u1.GetInput(Squad1.Merluzzi[i]);
+                    //parse moves and apply
+
+                }
+                for (int i = 0; i < Squad2.Merluzzi.Count(); i++){
+                    string input = u2.GetInput(Squad2.Merluzzi[i]);
+                    //parse moves and apply
+                }
+            
+
+                if (squad1alive == 0)
+                {
+                    Winner = 2;
+                }
+                else if (squad2alive == 0)
+                {
+                    Winner = 1;
+                }
+                else if (turn > 100){
+                    Winner = 0;
                 }
             }
 
