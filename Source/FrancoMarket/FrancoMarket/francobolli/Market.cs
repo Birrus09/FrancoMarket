@@ -130,15 +130,15 @@ namespace Market
 
     public static class ELO
     {
-        public void UpdateELO(ref Utente winner, ref Utente loser, bool draw = 0)
+        public static void UpdateELO(ref Utente winner, ref Utente loser, bool draw = false)
         {
             int K = 32;
             if (loser.ELO > 1400 && winner.ELO > 1400)
             {
                 K = 16;
             }
-            float EvaluationA = 1 / (1 + pow(10, (winner.ELO - loser.ELO) / 400));
-            float EvaluationB = 1 / (1 + pow(10, (loser.ELO - winner.ELO) / 400));
+            double EvaluationA = 1 / (1 + Math.Pow(10, (winner.ELO - loser.ELO) / 400));
+            double EvaluationB = 1 / (1 + Math.Pow(10, (loser.ELO - winner.ELO) / 400));
             if (draw)
             {
                 winner.ELO += (int)(K * (0.5f - EvaluationA));
@@ -192,7 +192,7 @@ namespace Market
             }
             else
             {
-                ELO.UpdateELO(ref P2, ref P1, 1);
+                ELO.UpdateELO(ref P2, ref P1, true);
             }
         }
     }
