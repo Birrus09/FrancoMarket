@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Permanenza1
 {
-    class Francobollo
+    public class Francobollo
     {
         public int valore;
         public string nome;
@@ -23,7 +23,7 @@ namespace Permanenza1
             this.valuta = valuta;
         }
     }
-    class Collezione {
+    public class Collezione {
         public List<Francobollo> Francobolli;
         public List<int> posseduti;
 
