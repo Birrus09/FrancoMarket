@@ -60,6 +60,9 @@ namespace Market
     }
     public class AI : Utente
     {
+        public AI(List<Merluzzo> merluzzi, Collezione Collezione, Squad squadra, int ELO = 400) : base(merluzzi, Collezione, squadra, ELO)
+        {
+        }
 
         public string GetInput(Merluzzo merluzzo)
         {
@@ -158,14 +161,13 @@ namespace Market
         public List<Utente> Active_Players;
 
 
-        public (int, int) Matchup(ref Utente p1)
+        public (int, int) Matchup(Utente p1)
         {
             Active_Players.Sort((a, b) => b.ELO.CompareTo(a.ELO));
             int index = Active_Players.FindIndex(p => p == p1);
             if (index == 0)
             {
                 return (index, index + 1);
-
             }
             return (index, index - 1);
         }
