@@ -8,6 +8,23 @@ namespace merluzzi
 {
     public class Mossa{
 
+        public string name;
+        public int type; //0 offensive, 1 defensive, 2 support
+        public float accuracy;
+        public float power;
+        public List<string> status;
+
+
+        public Mossa(string name, int type, float accuracy, float power, List<string> status = new List<string>())
+        {
+            this.name = name;
+            this.type = type;
+            this.accuracy = accuracy;
+            this.power = power;
+            this.status = status;
+        }
+
+
     }
 
 
@@ -42,10 +59,10 @@ namespace merluzzi
             this.mosse = mosse;
         }
         public void DetStats(){
-            hpmax = (int)(log((lvl * lvl + 1)*log(lvl*lvl))*3.6f) * peso;
+            hpmax = (int)(Math.Log((lvl * lvl + 1)*Math.Log(lvl*lvl))*3.6f) * peso;
             if (hpmax < 3) hpmax = 3;
-            xptresh =  (int)(pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
-            atk = (int)(lunghezza / (abs(lunghezza) + 10) + 1) * lunghezza;
+            xptresh =  (int)(Math.Pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
+            atk = (int)(lunghezza / (Math.Abs(lunghezza) + 10) + 1) * lunghezza;
             return;
         }
         private void LevelUp(){
@@ -61,5 +78,72 @@ namespace merluzzi
             hp = hpmax;
             return;
         }
+    }
+    public static class Utility{
+        public List<Mossa> ParseMoveFile(string filename){
+            List<Mossa> ret = new List<Mossa>();
+            string[] lines = System.IO.File.ReadAllLines(filename);
+            foreach (string line in lines){
+                string[] parts = line.Split(',');
+                string name = parts[0];
+                int type = int.Parse(parts[1]);
+                float accuracy = float.Parse(parts[2]);
+                float power = float.Parse(parts[3]);
+                List<string> status = new List<string>();
+                for (int i = 4; i < parts.Length; i++){
+                    status.Add(parts[i]);
+                }
+                ret.Add(new Mossa(name, type, accuracy, power, status));
+            }
+            return ret;
+        }
+
+        public List<Merluzzo> ParseMerluzzoFile(string filename, List<Mossa> moves){
+            List<Merluzzo> ret = new List<Merluzzo>();
+            string[] lines = System.IO.File.ReadAllLines(filename);
+            foreach (string line in lines){
+                string[] parts = line.Split(',');
+                string nome = parts[0];
+                float lunghezza = float.Parse(parts[1]);
+                float peso = float.Parse(parts[2]);
+                float omega3 = float.Parse(parts[3]);
+                int n = int.Parse(parts[4]);
+                int hpmax = int.Parse(parts[5]);
+                for (int i = 6; i < parts.Length; i++){
+                    string moveName = parts[i];
+                    Mossa move = moves.Find(m => m.name == moveName);
+                    if (move != null){
+                        ret.Last().mosse.Add(move);
+                    }
+                }
+                ret.Add(new Merluzzo(nome, lunghezza, peso, omega3, n, hpmax));
+            }
+            return ret;
+        }
+
+        public void SaveMerluzzoFile(string filename, List<Merluzzo> merluzzos){
+            List<string> lines = new List<string>();
+            foreach (Merluzzo m in merluzzos){
+                string line = $"{m.Nome},{m.lunghezza},{m.peso},{m.omega3},{m.numerator},{m.hpmax}";
+                foreach (Mossa move in m.mosse){
+                    line += $",{move.name}";
+                }
+                lines.Add(line);
+            }
+            System.IO.File.WriteAllLines(filename, lines);
+        }
+
+        public void SaveMoveFile(string filename, List<Mossa> moves){
+            List<string> lines = new List<string>();
+            foreach (Mossa m in moves){
+                string line = $"{m.name},{m.type},{m.accuracy},{m.power}";
+                foreach (string status in m.status){
+                    line += $",{status}";
+                }
+                lines.Add(line);
+            }
+            System.IO.File.WriteAllLines(filename, lines);
+        }
+        
     }
 }
