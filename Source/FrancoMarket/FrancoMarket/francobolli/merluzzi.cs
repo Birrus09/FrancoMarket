@@ -59,6 +59,15 @@ namespace merluzzi
             this.atk = atk;
             this.mosse = mosse;
         }
+        public void updateData(string nome, float lunghezza, float peso, int req, float omega3)
+        {
+            Nome = nome;
+            this.lunghezza = lunghezza;
+            this.peso = peso;
+            this.omega3 = omega3;
+            this.numerator = req;
+        }
+  
         public void DetStats(){
             hpmax = (int)((Math.Log((lvl * lvl + 1)*Math.Log(lvl*lvl))*3.6f) * peso);
             if (hpmax < 3) hpmax = 3;
@@ -117,7 +126,7 @@ namespace merluzzi
                         ret.Last().mosse.Add(move);
                     }
                 }
-                ret.Add(new Merluzzo(nome, lunghezza, peso, omega3, n, hpmax));
+                ret.Add(new Merluzzo(new List<Mossa>(), nome, lunghezza, peso, omega3, n, hpmax));
             }
             return ret;
         }
