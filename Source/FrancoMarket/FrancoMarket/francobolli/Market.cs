@@ -1,5 +1,5 @@
 using FrancoMarket;
-using Merluzzi;
+using merluzzi;
 using System;
 
 
@@ -8,7 +8,7 @@ namespace Combat{
     public class Squad{
         public List<Merluzzo> Merluzzi; 
         public string name;
-        public Squad(string name, List<Merluzzo> merluzzi = {null, null, null})
+        public Squad(string name, List<Merluzzo> merluzzi = new List<Merluzzo>())
         {
             this.name = name;
             this.Merluzzi = merluzzi;
