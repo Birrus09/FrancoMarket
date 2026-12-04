@@ -1,12 +1,14 @@
 using FrancoMarket;
 using merluzzi;
+using Permanenza1;
 using System;
 
 
 
 namespace Market{
-    public class Squad{
-        public List<Merluzzo> Merluzzi; 
+    public class Squad
+    {
+        public List<Merluzzo> Merluzzi;
         public string name;
         public Squad(string name, List<Merluzzo> merluzzi)
         {
@@ -32,7 +34,39 @@ namespace Market{
             Merluzzi[index] = null;
             return merluzzot;
         }
+    }
+    public class Utente
+    {
+        public int ELO;
+        public List<Merluzzo> Merluzzi;
+        public Collezione Collezione;
+        public Squad squadra;
 
+        public Utente(int ELO = 400, List<Merluzzo> merluzzi, Collezione Collezione = new Collezione(), Squad squadra = new Squad("default"))
+        {
+            this.ELO = ELO;
+            this.Merluzzi = merluzzi;
+            this.Collezione = Collezione;
+            this.squadra = squadra;
+        }
+        
+        public string GetInput()
+        {
+            string input;
+            input = Console.ReadLine();
+            return input;
+        }
+    }
+    public class AI : Utente
+    {
+
+        public string GetInput(Merluzzo merluzzo)
+        {
+            //process merluzzo and return index of used move and vector of targets;
+            return "0,{0}"
+        }
+
+    }
 
 
     public class Game
@@ -87,44 +121,6 @@ namespace Market{
 
         
     }
-    public class Utente
-    {
-        public int ELO;
-        public List<Merluzzo> Merluzzi;
-        public Collezione Collezione;
-        public Squad squadra;
-
-        public Utente(int ELO = 400, List<Merluzzo> merluzzi = {}, Collezione Collezione = new Collezione(), Squad squadra = new Squad("default"))
-        {
-            this.ELO = ELO;
-            this.Merluzzi = merluzzi;
-            this.Collezione = Collezione;
-            this.squadra = squadra;
-        }
-        
-        public string GetInput()
-        {
-            string input;
-            input = Console.ReadLine();
-            return input;
-        }
-       
-
-    }
-
-
-
-    public class AI : Utente
-    {
-
-        public string GetInput(Merluzzo merluzzo)
-        {
-            //process merluzzo and return index of used move and vector of targets;
-            return "0,{0}"
-        }
-
-    }
-
 
 
     public static class ELO
