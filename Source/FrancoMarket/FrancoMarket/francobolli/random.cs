@@ -1,4 +1,4 @@
-namespace PosmosVV.Proc
+namespace FrancoMarket.francobolli
 {
     public static class RandomGen
     {
