@@ -1,7 +1,7 @@
 using FrancoMarket;
 using merluzzi;
 using System;
-
+using System.DirectoryServices;
 
 
 namespace Market
@@ -50,7 +50,7 @@ namespace Market
             this.squadra = squadra;
         }
 
-        public string GetInput(Merluzzo merluzzo)
+        public string GetInput(Merluzzo merluzzo, int squad1 = 1)
         {
             string input;
             input = Console.ReadLine();
@@ -63,12 +63,36 @@ namespace Market
         {
         }
 
-        public string GetInput(Merluzzo merluzzo)
+        public string GetInput(Merluzzo merluzzo, int squad1 = 1)
         {
             //overloaded function for AI
             //process merluzzo and return index of used move and vector of targets;
             //temporarily return random moves with random targets
 
+            string output = "";
+            int seed = (int)Environment.TickCount;
+            int rand = RandomGen.Interval(0, 2, ref seed);
+            output += $"{rand}, ";
+            switch (merluzzo.mosse[rand].type)
+            {
+                case 0:
+                {
+                    int rand2 = RandomGen.Interval(0, 2, ref seed) + squad1 * 3;
+                    output += $"{{{rand2}}}";
+                    break;
+                }
+                case 2:
+                {
+                    int rand2 = RandomGen.Interval(0, 2, ref seed) + (1 - squad1) * 3;
+                    output += $"{{{rand2}}}";
+                    break;
+                }
+                case 1:
+                    {
+                        output += $"{{{merluzzo.BattleIndex}}}";
+                        break;
+                    }
+            }
 
             return "0,{0}";
         }
@@ -90,6 +114,14 @@ namespace Market
         public Game(Utente u1, Utente u2)
         {
             int turn = 0;
+            for (int i = 0; i < u1.squadra.Merluzzi.Count(); i++)
+            {
+                u1.squadra.Merluzzi[i].BattleIndex = i;
+            }
+            for (int i = 0; i < u2.squadra.Merluzzi.Count(); i++)
+            {
+                u2.squadra.Merluzzi[i].BattleIndex = i + 3;
+            }
             this.Squad1 = u1.squadra;
             this.Squad2 = u2.squadra;
             this.Winner = 0;
@@ -107,7 +139,7 @@ namespace Market
                 }
                 for (int i = 0; i < Squad2.Merluzzi.Count(); i++)
                 {
-                    string input = u2.GetInput(Squad2.Merluzzi[i]);
+                    string input = u2.GetInput(Squad2.Merluzzi[i], 0);
                     //parse moves and apply
                 }
 

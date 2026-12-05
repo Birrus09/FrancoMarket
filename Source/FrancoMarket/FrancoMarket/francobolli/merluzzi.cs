@@ -43,6 +43,7 @@ namespace merluzzi
         public int atk;
         public List<Mossa> mosse;
         public bool isBaccala = false;
+        public int BattleIndex = 0;
 
         public Merluzzo(List<Mossa> mosse, string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0)
         {
@@ -83,6 +84,7 @@ namespace merluzzi
         }
         public void UpdateRefresh(){
             if (xp >= xptresh) LevelUp();
+            else DetStats();
             //eventual checks go here
 
             hp = hpmax;
