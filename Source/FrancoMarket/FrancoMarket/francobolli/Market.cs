@@ -143,7 +143,10 @@ namespace Market
                     //parse moves and apply
                 }
 
-
+                if ((squad1alive == 0 && squad2alive == 0) || turn > 100)
+                {
+                    Winner = 0;
+                }
                 if (squad1alive == 0)
                 {
                     Winner = 2;
@@ -152,10 +155,7 @@ namespace Market
                 {
                     Winner = 1;
                 }
-                else if (turn > 100)
-                {
-                    Winner = 0;
-                }
+
             }
 
 
