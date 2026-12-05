@@ -1,4 +1,4 @@
-namespace FrancoMarket.francobolli
+namespace FrancoMarket
 {
     public static class RandomGen
     {
