@@ -7,7 +7,7 @@ using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Permanenza1
+namespace FrancoMarket
 {
     public class Francobollo
     {
