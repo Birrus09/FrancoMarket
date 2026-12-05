@@ -37,17 +37,21 @@ namespace Market
     }
     public class Utente
     {
+        public string nome;
         public int ELO;
         public List<Merluzzo> Merluzzi;
         public Collezione Collezione;
+        public string device;
         public Squad squadra;
 
-        public Utente(List<Merluzzo> merluzzi, Collezione Collezione, Squad squadra, int ELO = 400)
+        public Utente(string nome, List<Merluzzo> merluzzi, Collezione Collezione, string device, Squad squadra, int ELO = 400)
         {
             this.ELO = ELO;
             this.Merluzzi = merluzzi;
             this.Collezione = Collezione;
             this.squadra = squadra;
+            this.device = device;
+            this.nome = nome;
         }
 
         public string GetInput(Merluzzo merluzzo, int squad1 = 1)
