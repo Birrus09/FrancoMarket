@@ -1,6 +1,5 @@
 using FrancoMarket;
 using merluzzi;
-using Permanenza1;
 using System;
 
 
@@ -68,6 +67,9 @@ namespace Market
         {
             //overloaded function for AI
             //process merluzzo and return index of used move and vector of targets;
+            //temporarily return random moves with random targets
+
+
             return "0,{0}";
         }
 
