@@ -33,6 +33,7 @@ namespace Market
             Merluzzo merluzzot = Merluzzi[index];
             Merluzzi[index] = null;
             return merluzzot;
+            //returns the swapped merluzzo
         }
     }
     public class Utente
@@ -63,8 +64,14 @@ namespace Market
     }
     public class AI : Utente
     {
-        public AI(List<Merluzzo> merluzzi, Collezione Collezione, Squad squadra, int ELO = 400) : base(merluzzi, Collezione, squadra, ELO)
+        public AI(string nome, List<Merluzzo> merluzzi, Collezione Collezione, string device, Squad squadra, int ELO = 400) : base(nome, merluzzi, Collezione, device, squadra, ELO)
         {
+            this.ELO = ELO;
+            this.Merluzzi = merluzzi;
+            this.Collezione = Collezione;
+            this.squadra = squadra;
+            this.device = device;
+            this.nome = nome;
         }
 
         public string GetInput(Merluzzo merluzzo, int squad1 = 1)
@@ -115,7 +122,13 @@ namespace Market
 
         public List<Merluzzo> PriorityQueue = new List<Merluzzo>();
         public int Winner;
-        public Game(Utente u1, Utente u2)
+
+        public Game(Squad squad1, Squad squad2)
+        {
+            Squad1 = squad1;
+            Squad2 = squad2;
+        }
+        public int PlayGame(Utente u1, Utente u2)
         {
             int turn = 0;
             for (int i = 0; i < u1.squadra.Merluzzi.Count(); i++)
@@ -161,6 +174,8 @@ namespace Market
                 }
 
             }
+
+            return Winner;
 
 
         }
