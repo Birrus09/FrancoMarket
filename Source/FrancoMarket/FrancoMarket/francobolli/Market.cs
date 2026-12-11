@@ -57,6 +57,7 @@ namespace Market
 
         public string GetInput(Merluzzo merluzzo, int squad1 = 1)
         {
+            //temporaneo
             string input;
             input = Console.ReadLine();
             return input;
@@ -89,23 +90,23 @@ namespace Market
                 case 0:
                 {
                     int rand2 = RandomGen.Interval(0, 2, ref seed) + squad1 * 3;
-                    output += $"{{{rand2}}}";
+                    output += $"{rand2}";
                     break;
                 }
                 case 2:
                 {
                     int rand2 = RandomGen.Interval(0, 2, ref seed) + (1 - squad1) * 3;
-                    output += $"{{{rand2}}}";
+                    output += $"{rand2}";
                     break;
                 }
                 case 1:
                     {
-                        output += $"{{{merluzzo.BattleIndex}}}";
+                        output += $"{merluzzo.BattleIndex}";
                         break;
                     }
             }
 
-            return "0,{0}";
+            return "0,0";
         }
 
     }
@@ -150,15 +151,109 @@ namespace Market
                 turn++;
                 for (int i = 0; i < Squad1.Merluzzi.Count(); i++)
                 {
-                    string input = u1.GetInput(Squad1.Merluzzi[i]);
-                    //parse moves and apply
+                    if (!Squad1.Merluzzi[i].isBaccala)
+                    {
+                        string input = u1.GetInput(Squad1.Merluzzi[i]);
+                        string[] info = input.Split(',');
+                        int mossaindex = Convert.ToInt32(info[0]);
+                        Mossa mossausata = Squad1.Merluzzi[i].mosse[mossaindex];
+                        if (mossausata.type == 0)
+                        {
+                            for (int j = 0; j < info.Length - 1; j++)
+                            {
+                                int target = Convert.ToInt32(info[j]);
+                                if (target > 2)
+                                {
+                                    Squad2.Merluzzi[target - 3].hp -= (int)(mossausata.power * Squad1.Merluzzi[i].atk);
+                                    if (Squad2.Merluzzi[target - 3].hp < 1)
+                                    {
+                                        Squad2.Merluzzi[target - 3].isBaccala = true;
+                                        squad2alive--;
+                                    }
+                                }
+                                else
+                                {
+                                    Squad1.Merluzzi[target].hp -= (int)(mossausata.power * Squad1.Merluzzi[i].atk);
+                                    if (Squad1.Merluzzi[target].hp < 1)
+                                    {
+                                        Squad1.Merluzzi[target].isBaccala = true;
+                                        squad1alive--;
+                                    }
+                                }
+                            }
+                        }
+                        else if (mossausata.type == 1)
+                        {
+                            for (int j = 0; j < info.Length - 1; j++)
+                            {
+                                int target = Convert.ToInt32(info[j]);
+                                if (target > 2)
+                                {
+                                    Squad2.Merluzzi[target - 3].hp += (int)(mossausata.power * Squad1.Merluzzi[i].atk);
+                                }
+                                else
+                                {
+                                    Squad1.Merluzzi[target].hp += (int)(mossausata.power * Squad1.Merluzzi[i].atk);
+                                }
+                            }
 
+                        }
+                        else
+                        {
+                            // future development
+                        }
+                    }
                 }
                 for (int i = 0; i < Squad2.Merluzzi.Count(); i++)
                 {
-                    string input = u2.GetInput(Squad2.Merluzzi[i], 0);
-                    //parse moves and apply
-                }
+                    if (!Squad2.Merluzzi[i].isBaccala)
+                    {
+                        string input = u2.GetInput(Squad2.Merluzzi[i]);
+                        string[] info = input.Split(',');
+                        int mossaindex = Convert.ToInt32(info[0]);
+                        Mossa mossausata = Squad2.Merluzzi[i].mosse[mossaindex];
+                        if (mossausata.type == 0)
+                        {
+                            for (int j = 0; j < info.Length - 1; j++)
+                            {
+                                int target = Convert.ToInt32(info[j]);
+                                if (target > 2)
+                                {
+                                    Squad2.Merluzzi[target - 3].hp -= (int)(mossausata.power * Squad2.Merluzzi[i].atk);
+                                    if (Squad2.Merluzzi[target - 3].hp < 1)
+                                    {
+                                        Squad2.Merluzzi[target - 3].isBaccala = true;
+                                        squad2alive--;
+                                    }
+                                }
+                                else
+                                {
+                                    Squad1.Merluzzi[target].hp -= (int)(mossausata.power * Squad2.Merluzzi[i].atk);
+                                    if (Squad1.Merluzzi[target].hp < 1)
+                                    {
+                                        Squad1.Merluzzi[target].isBaccala = true;
+                                        squad1alive--;
+                                    }
+                                }
+                            }
+                        }
+                        else if (mossausata.type == 1)
+                        {
+                            for (int j = 0; j < info.Length - 1; j++)
+                            {
+                                int target = Convert.ToInt32(info[j]);
+                                if (target > 2)
+                                {
+                                    Squad2.Merluzzi[target - 3].hp += (int)(mossausata.power * Squad2.Merluzzi[i].atk);
+                                }
+                                else
+                                {
+                                    Squad1.Merluzzi[target].hp += (int)(mossausata.power * Squad2.Merluzzi[i].atk);
+                                }
+                            }
+
+                        }
+                    }
 
                 if ((squad1alive == 0 && squad2alive == 0) || turn > 100)
                 {
