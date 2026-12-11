@@ -25,12 +25,10 @@ namespace FrancoMarket
         }
     }
     public class Collezione {
-        public List<Francobollo> Francobolli;
         public List<string> posseduti;
 
         public Collezione()
         {
-            this.Francobolli = new List<Francobollo>();
             this.posseduti = new List<string>();
         }
 
@@ -56,10 +54,18 @@ namespace FrancoMarket
     //used to design francobolli and store images in memory at runtime
     public class CollezioneDev : Collezione
     {
+        public List<Francobollo> Francobolli;
         public List<Image> Sprites;
         public List<string> IDs;
         //sprite[0] is linked to IDs[0]
-        
+
+        public CollezioneDev()
+        {
+            this.Francobolli = new List<Francobollo>();
+            this.posseduti = new List<string>();
+            this.Sprites = new List<Image>();
+        }
+
 
         public void save(string percorso)
         {
@@ -96,3 +102,24 @@ namespace FrancoMarket
     
 
 }
+
+
+/* example implementation for verri
+ * 
+ * 
+ * DEVCOL = CollezioneDev()
+ * DEVCOL.load(Francoinfo.txt)
+ * DEVCOL.loadSprites(resources/sprites/francobolli/FileImportantissimo.txt)
+ * 
+ * C1 = Collezione()
+ * C1.load(C1f.txt)
+ * 
+ * C1.posseduti sarà la lista di ID dei francobolli
+ * per stamparli a schermo fai
+ * 
+ * DEVCOL.images[find(DEVCOL.IDs, IDFRANCOBOLLO]
+ * 
+ * dove IDFRANCOBOLLO è posseduti[i]
+
+ * 
+ */
