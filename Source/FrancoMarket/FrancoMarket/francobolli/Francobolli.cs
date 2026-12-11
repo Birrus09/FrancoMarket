@@ -66,7 +66,7 @@ namespace FrancoMarket
             this.Sprites = new List<Image>();
         }
 
-
+        //overloaded functions for more complex (developer) francobollo management
         public void save(string percorso)
         {
             List<string> lines = new List<string>();
@@ -88,7 +88,7 @@ namespace FrancoMarket
             }
         }
 
-        public void loadSprites(string percorso)
+        public void loadSprites(string percorso = "FileImportantissimo.txt")
         {
             string[] Temp = System.IO.File.ReadAllLines(percorso);
             foreach (string T in Temp)
@@ -120,6 +120,9 @@ namespace FrancoMarket
  * DEVCOL.images[find(DEVCOL.IDs, IDFRANCOBOLLO]
  * 
  * dove IDFRANCOBOLLO è posseduti[i]
-
+ * 
+ * i Forms DEV usano CollezioneDev per designare nuovi francobolli
+ * gli utenti banana usano Collezione per tenere traccia dei francobolli owned;
+ * 
  * 
  */
