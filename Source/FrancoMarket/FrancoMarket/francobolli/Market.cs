@@ -112,7 +112,7 @@ namespace Market
     }
 
 
-    public class Game
+    public class Gamec
     {
         public Squad Squad1;
         public Squad Squad2;
@@ -124,7 +124,7 @@ namespace Market
         public List<Merluzzo> PriorityQueue = new List<Merluzzo>();
         public int Winner;
 
-        public Game(Squad squad1, Squad squad2)
+        public Gamec(Squad squad1, Squad squad2)
         {
             Squad1 = squad1;
             Squad2 = squad2;
@@ -254,7 +254,7 @@ namespace Market
 
                         }
                     }
-
+                }
                 if ((squad1alive == 0 && squad2alive == 0) || turn > 100)
                 {
                     Winner = 0;
@@ -269,13 +269,8 @@ namespace Market
                 }
 
             }
-
             return Winner;
-
-
         }
-
-
     }
 
 
@@ -326,7 +321,8 @@ namespace Market
             Utente P1 = Active_Players[p1];
             Utente P2 = Active_Players[p2];
 
-            //game
+            Gamec G = new Gamec(P1.squadra, P2.squadra);
+            winner = G.PlayGame(P1, P2);
 
 
 
@@ -346,5 +342,4 @@ namespace Market
             }
         }
     }
-
 }
