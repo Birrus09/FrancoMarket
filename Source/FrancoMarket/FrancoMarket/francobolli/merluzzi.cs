@@ -44,8 +44,9 @@ namespace merluzzi
         public List<Mossa> mosse;
         public bool isBaccala = false;
         public int BattleIndex = 0;
+        public string sprite;
 
-        public Merluzzo(List<Mossa> mosse, string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0)
+        public Merluzzo(List<Mossa> mosse, string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0, string sprite = "/resources/sprites/merluzzi/merluzzo.jpg")
         {
             Nome = nome;
             this.lunghezza = lunghezza;
@@ -59,6 +60,7 @@ namespace merluzzi
             this.hp = hpmax;
             this.atk = atk;
             this.mosse = mosse;
+            this.sprite = sprite;
         }
         public void updateData(string nome, float lunghezza, float peso, int req, float omega3)
         {
