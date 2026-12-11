@@ -62,9 +62,31 @@ namespace Market
             input = Console.ReadLine();
             return input;
         }
+
+        public string OffriScommessa(string input)
+        {
+            string ret = Console.ReadLine();
+            return ret;
+        }
+
+        public bool checkagreeance(string offer)
+        {
+            return true;
+        }
+
+        public void Removef(string francobolli)
+        {
+            //pass
+        }
+
+        public void Addf(string francobolli)
+        {
+            //pass
+        }
     }
     public class AI : Utente
     {
+        private int LastOfferValue;
         public AI(string nome, List<Merluzzo> merluzzi, Collezione Collezione, string device, Squad squadra, int ELO = 400) : base(nome, merluzzi, Collezione, device, squadra, ELO)
         {
             this.ELO = ELO;
@@ -88,17 +110,17 @@ namespace Market
             switch (merluzzo.mosse[rand].type)
             {
                 case 0:
-                {
-                    int rand2 = RandomGen.Interval(0, 2, ref seed) + squad1 * 3;
-                    output += $"{rand2}";
-                    break;
-                }
+                    {
+                        int rand2 = RandomGen.Interval(0, 2, ref seed) + squad1 * 3;
+                        output += $"{rand2}";
+                        break;
+                    }
                 case 2:
-                {
-                    int rand2 = RandomGen.Interval(0, 2, ref seed) + (1 - squad1) * 3;
-                    output += $"{rand2}";
-                    break;
-                }
+                    {
+                        int rand2 = RandomGen.Interval(0, 2, ref seed) + (1 - squad1) * 3;
+                        output += $"{rand2}";
+                        break;
+                    }
                 case 1:
                     {
                         output += $"{merluzzo.BattleIndex}";
@@ -107,6 +129,20 @@ namespace Market
             }
 
             return "0,0";
+        }
+
+        public string OffriScommessa(string input)
+        {
+            //return the codes of offered francobolli separated by comma
+            //check if the AI actually got them
+            LastOfferValue = 1;
+            return "1";
+        }
+
+        public bool checkagreeance(string offer)
+        {
+            //calcola il valore dei francobolli offerti rispetto a LastOfferValue
+            return true;
         }
 
     }
@@ -315,7 +351,7 @@ namespace Market
             return (index, index - 1);
         }
 
-        public void Game(int p1, int p2)
+        public int Game(int p1, int p2)
         {
             int winner = 0;
             Utente P1 = Active_Players[p1];
@@ -339,6 +375,45 @@ namespace Market
             else
             {
                 ELO.UpdateELO(ref P2, ref P1, true);
+            }
+
+            return winner;
+        }
+
+        public void BET(Utente u1, Utente u2, Utente USER)
+        {
+            //utente 1 scomette su 1, utente 2 scomette su 2
+            string offer = u2.OffriScommessa("init");
+            string counteroffer = "";
+            bool agreed = false;
+            string offerpool = "";
+            while (!agreed)
+            {
+                counteroffer = u1.OffriScommessa(offer);
+                offer = u2.OffriScommessa(counteroffer);
+                if (u1.checkagreeance(offer) && u2.checkagreeance(counteroffer) == true)
+                {
+                    u1.Removef(counteroffer);
+                    u2.Removef(offer);
+                    offerpool = offer + counteroffer;
+                    agreed = true;
+                };
+            }
+            (int U1, int U2) M = Matchup(USER);
+            int outcome = Game(M.U1, M.U2);
+            if (outcome == 1)
+            {
+                u1.Addf(offerpool);
+            }
+            else if (outcome == 2)
+            {
+                u2.Addf(offerpool);
+            }
+            else
+            {
+                //refund
+                u1.Addf(counteroffer);
+                u2.Addf(offer);
             }
         }
     }
