@@ -1,0 +1,17 @@
+Home
+   Login
+   ->Admin
+      Crea merluzzi
+   ->MainForm
+      ->scomesse
+          Scometti su match (vedi 3 match e        ne scegli uno) 
+      ->squadmanager
+          Msgbox:info merluzzi
+          Swap/add merluzzo
+      ->pesca merluzzi
+          Pesca merluzzi
+      ->collezione francobolli
+          Visualizzazione grafica
+          Msgbox: info francobolli
+      ->combatti
+          
