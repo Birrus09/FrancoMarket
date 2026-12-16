@@ -1,0 +1,1 @@
+la password dell'admin non solo è accessibile nella history dei commit pubblici, ma ovviamente il progetto è open source e quindi l'hash è modificabile. la crittografia delle password e dei dati di gioco è inserita a puro scopo didattico e non è PER NIENTE sicura.
