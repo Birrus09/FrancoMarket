@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,16 +7,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Security.Cryptography;
+using System.IO;
 
 namespace FrancoMarket
 {
     public partial class Menu : Form
     {
         bool adminEn = false;
-        string passWord = "AlfivescovoBerg";
+        string passWord = "121841172071319816311418751232150107230017121022820352291092021191891421701822020132250";
         public Menu()
         {
             InitializeComponent();
+            passwordBox.PasswordChar = '*';
         }
 
         private void adminButton_Click(object sender, EventArgs e)
@@ -27,13 +30,13 @@ namespace FrancoMarket
 
         private void access_Click(object sender, EventArgs e)
         {
-            if (passwordBox.Text == passWord)
+            if (Hash(passwordBox.Text) == passWord)
             {
                 onAdminAccept();
             }
             else
             {
-                MessageBox.Show("Incorrect Password");
+                MessageBox.Show("incorrect password");
                 passwordBox.Text = "";
             }
         }
@@ -43,6 +46,21 @@ namespace FrancoMarket
             admin.menu = this;
             admin.Show();
             this.Hide();
+        }
+
+        private static string Hash(string input)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(input);
+                byte[] hashBytes = sha256.ComputeHash(bytes);
+                StringBuilder builder = new StringBuilder();
+                foreach (byte b in hashBytes)
+                {
+                    builder.Append(b.ToString());
+                }
+                return builder.ToString();
+            }
         }
     }
 }
