@@ -1,8 +1,28 @@
 {"1", "monalisa", 10, "lire francesi"}
-{"2", "urlodelsium", 20, "lire francesi"}
+{"2", "urlodelmunch", 20, "lire francesi"}
 {"3", "monet", 17, "lire francesi"}
+{"4", "vangogh", 15, "lire francesi"}
+{"18", "18k", 100000, "euro"}
+{"19", "capitano1", 10, "dobloni"}
+{"20", "er capitano", 10, "euro"}
+{"21", "capitano findus", 4.5, "euro"}
+{"22", "big ben", 1, "pounds"}
+{"23", "colosseo", 1, "euro"}
+{"24", "duomo", 2, "euro"}
+{"25", "sidney", 1, "dollari"}
+{"26", "statua della liberta", 1, "dollari"}
+{"27", "tour eifel", 1, "euro"}
+{"29", "miso soup", 200, "yen"}
+{"30", "giocatore del giappone di cui vergani non conosce il nome", 300, "yen"}
+{"45", "drago rosa nera", 4.76, "euro"}
+{"74", "SpyBrowserTM", 100, "cookies"}
 {"-1", "asilanom", 01, "isecnarf eril"}
 {"-2", "muisledolru", 02, "isecnarf eril"}
 {"-3", "tenom", 71, "isecnarf eril"}
 {"y15", "burattino arnese macinatore gigante", 0.02, "euro"} 
 {"y39", "utopia", 1.09, "euro"}
+{"y65", "drago fotonico occhi galattici finale", 3.76, "euro"}
+{"I", "Imperatore Adriano", 8, "sesterzi"}
+{"II", "Cesare Augusto", 8, "sesterzi"}
+{"III", "Imperatore Augusto", 8, "sesterzi"}
+{"IV", "Imperatore Traiano", 8, "sesterzi"}
