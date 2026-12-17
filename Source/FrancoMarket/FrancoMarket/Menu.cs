@@ -28,7 +28,8 @@ namespace FrancoMarket
             passwordInput.PasswordChar = '*';
 
             string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "resources", "names.json");
-            //users = JsonSerializer.Deserialize<List<string>>(filePath);
+            string son = File.ReadAllText(filePath);
+            users = JsonSerializer.Deserialize<List<string>>(son);
         }
 
         private void adminButton_Click(object sender, EventArgs e)
