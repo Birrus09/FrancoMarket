@@ -61,11 +61,12 @@ namespace FrancoMarket
             {
                 if (users.Contains(input))
                 {
-                    MessageBox.Show("ciao");
+                    onLogInAccept();
                 }
                 else
                 {
-                    MessageBox.Show("chi sei");
+                    MessageBox.Show("Invalid credentials");
+                    passwordInput.Text = "";
                 }
             }
         }
