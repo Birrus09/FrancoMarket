@@ -67,6 +67,7 @@ namespace FrancoMarket
                 {
                     MessageBox.Show("Invalid credentials");
                     passwordInput.Text = "";
+                    usernameInput.Text = "";
                 }
             }
         }
