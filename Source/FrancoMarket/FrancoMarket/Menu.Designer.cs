@@ -1,4 +1,4 @@
-﻿namespace FrancoMarket
+namespace FrancoMarket
 {
     partial class Menu
     {
@@ -30,14 +30,21 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Menu));
             panel1 = new Panel();
+            loginPanel = new Panel();
+            user = new Label();
+            usernameInput = new TextBox();
+            login = new Button();
+            word = new Label();
+            passwordInput = new TextBox();
             adminPanel = new Panel();
             access = new Button();
             pass = new Label();
             passwordBox = new TextBox();
             adminButton = new Button();
-            loginButton = new Button();
             pictureBox1 = new PictureBox();
+            loginButton = new Button();
             panel1.SuspendLayout();
+            loginPanel.SuspendLayout();
             adminPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -45,14 +52,79 @@
             // panel1
             // 
             panel1.BackColor = Color.Turquoise;
+            panel1.Controls.Add(loginPanel);
             panel1.Controls.Add(adminPanel);
             panel1.Controls.Add(adminButton);
-            panel1.Controls.Add(loginButton);
             panel1.Controls.Add(pictureBox1);
+            panel1.Controls.Add(loginButton);
             panel1.Location = new Point(230, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(400, 880);
             panel1.TabIndex = 0;
+            // 
+            // loginPanel
+            // 
+            loginPanel.BackColor = Color.LightSeaGreen;
+            loginPanel.Controls.Add(user);
+            loginPanel.Controls.Add(usernameInput);
+            loginPanel.Controls.Add(login);
+            loginPanel.Controls.Add(word);
+            loginPanel.Controls.Add(passwordInput);
+            loginPanel.Location = new Point(50, 470);
+            loginPanel.Name = "loginPanel";
+            loginPanel.Size = new Size(300, 150);
+            loginPanel.TabIndex = 5;
+            loginPanel.Visible = false;
+            // 
+            // user
+            // 
+            user.AutoSize = true;
+            user.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            user.Location = new Point(7, 28);
+            user.Name = "user";
+            user.Size = new Size(91, 24);
+            user.TabIndex = 6;
+            user.Text = "Username";
+            // 
+            // usernameInput
+            // 
+            usernameInput.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            usernameInput.Location = new Point(100, 25);
+            usernameInput.Name = "usernameInput";
+            usernameInput.Size = new Size(180, 27);
+            usernameInput.TabIndex = 5;
+            // 
+            // login
+            // 
+            login.BackColor = Color.Honeydew;
+            login.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            login.ForeColor = SystemColors.ControlText;
+            login.ImageAlign = ContentAlignment.TopLeft;
+            login.Location = new Point(100, 102);
+            login.Name = "login";
+            login.Size = new Size(100, 35);
+            login.TabIndex = 4;
+            login.Text = "Confirm";
+            login.UseVisualStyleBackColor = false;
+            login.Click += login_Click;
+            // 
+            // word
+            // 
+            word.AutoSize = true;
+            word.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            word.Location = new Point(7, 72);
+            word.Name = "word";
+            word.Size = new Size(87, 24);
+            word.TabIndex = 1;
+            word.Text = "Password";
+            // 
+            // passwordInput
+            // 
+            passwordInput.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            passwordInput.Location = new Point(100, 69);
+            passwordInput.Name = "passwordInput";
+            passwordInput.Size = new Size(180, 27);
+            passwordInput.TabIndex = 0;
             // 
             // adminPanel
             // 
@@ -112,6 +184,17 @@
             adminButton.UseVisualStyleBackColor = false;
             adminButton.Click += adminButton_Click;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(-92, -40);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(612, 320);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            // 
             // loginButton
             // 
             loginButton.BackColor = Color.Honeydew;
@@ -124,17 +207,7 @@
             loginButton.TabIndex = 1;
             loginButton.Text = "Login";
             loginButton.UseVisualStyleBackColor = false;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(-92, -40);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(612, 320);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
+            loginButton.Click += loginButton_Click;
             // 
             // Menu
             // 
@@ -146,6 +219,8 @@
             Name = "Menu";
             Text = "Menu";
             panel1.ResumeLayout(false);
+            loginPanel.ResumeLayout(false);
+            loginPanel.PerformLayout();
             adminPanel.ResumeLayout(false);
             adminPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -162,5 +237,11 @@
         private Button access;
         private Label pass;
         private TextBox passwordBox;
+        private Panel loginPanel;
+        private Label user;
+        private TextBox usernameInput;
+        private Button login;
+        private Label word;
+        private TextBox passwordInput;
     }
 }
