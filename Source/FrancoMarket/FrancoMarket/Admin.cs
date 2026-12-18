@@ -1,3 +1,4 @@
+using merluzzi;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,6 +25,7 @@ namespace FrancoMarket
         string codLength;
         string codOmega;
         string codWeight;
+        float codHealth;
 
         CollezioneDev coll = new CollezioneDev();
 
@@ -68,6 +70,29 @@ namespace FrancoMarket
             coll.Francobolli.Add(f);
 
             coll.save(Path.Combine(Directory.GetCurrentDirectory(), "resources", "test.txt"));
+        }
+
+        private void createCod_Click(object sender, EventArgs e)
+        {
+            //wait until advanced cod creation (maxHealth, moves)
+            //Merluzzo m = new Merluzzo(codName, codLength, codOmega, codWeight);
+        }
+
+        private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        bool listEnabled = false;
+        private void button1_Click(object sender, EventArgs e)
+        {
+            listEnabled = !listEnabled;
+            skillBox.Visible = listEnabled;
+        }
+
+        private void codHealthBox_TextChanged(object sender, EventArgs e)
+        {
+            codHealth = (float)codHealthBox.Value;
         }
     }
 }
