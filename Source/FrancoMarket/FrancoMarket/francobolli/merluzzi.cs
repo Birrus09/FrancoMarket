@@ -211,7 +211,7 @@ namespace merluzzi
 
             List<List<string>> Mstat = new List<List<string>>();
             int counter = 0;
-            foreach (string linea in System.IO.File.ReadAllLines("../resources/mosse/status"){
+            foreach (string linea in System.IO.File.ReadAllLines("../resources/mosse/status")){
                 string[] lines = linea.Split(",");
                 int counter2 = 0;
                 foreach (string lineb in lines)
@@ -237,10 +237,10 @@ namespace merluzzi
 
 
             //                                          please don't look at this                                                                                                                           i'll fix this in v3.0                                  
-            Merluzzo Mer = new Merluzzo(Mosse, names[RandomGen.Interval(0, 9, ref seed)], RandomGen.IntervalF(1.0f, (float)Math.Log2(ELO), ref seed), RandomGen.IntervalF(2.0f, (float)Math.Log2(ELO) * 2.0f, ref seed), 0.5, seed, 0);
+            Merluzzo Mer = new Merluzzo(Mosse, names[RandomGen.Interval(0, 9, ref seed)], RandomGen.IntervalF(1.0f, (float)Math.Log2(ELO), ref seed), RandomGen.IntervalF(2.0f, (float)Math.Log2(ELO) * 2.0f, ref seed), 0.5f, seed, 0);
             Mer.DetStats();
 
-            return Mer
+            return Mer;
         }
 
     }
