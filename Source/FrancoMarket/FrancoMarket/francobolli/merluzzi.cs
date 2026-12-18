@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace merluzzi
 {
-    public class Mossa{
+    public class Mossa
+    {
 
         public string name;
         public int type; //0 offensive, 1 defensive, 2 support
@@ -46,7 +47,7 @@ namespace merluzzi
         public int BattleIndex = 0;
         public string sprite;
 
-        public Merluzzo(List<Mossa> mosse, string nome, float lunghezza, float peso, float omega3,int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0, string sprite = "/resources/sprites/merluzzi/merluzzo.jpg")
+        public Merluzzo(List<Mossa> mosse, string nome, float lunghezza, float peso, float omega3, int n, int hpmax, int lvl = 1, int xptresh = 100, int xp = 0, int atk = 0, string sprite = "/resources/sprites/merluzzi/merluzzo.jpg")
         {
             Nome = nome;
             this.lunghezza = lunghezza;
@@ -70,21 +71,24 @@ namespace merluzzi
             this.omega3 = omega3;
             this.numerator = req;
         }
-  
-        public void DetStats(){
-            hpmax = (int)((Math.Log((lvl * lvl + 1)*Math.Log(lvl*lvl))*3.6f) * peso);
+
+        public void DetStats()
+        {
+            hpmax = (int)((Math.Log((lvl * lvl + 1) * Math.Log(lvl * lvl)) * 3.6f) * peso);
             if (hpmax < 3) hpmax = 3;
-            xptresh =  (int)(Math.Pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
+            xptresh = (int)(Math.Pow(lvl, 2.7 / (1 - omega3)) * 10 + 100);
             atk = (int)((lunghezza / (Math.Abs(lunghezza) + 10) + 1) * lunghezza);
             return;
         }
-        private void LevelUp(){
+        private void LevelUp()
+        {
             lvl++;
             xp = 0;
             DetStats();
             return;
         }
-        public void UpdateRefresh(){
+        public void UpdateRefresh()
+        {
             if (xp >= xptresh) LevelUp();
             else DetStats();
             //eventual checks go here
@@ -93,18 +97,22 @@ namespace merluzzi
             return;
         }
     }
-    public static class Utility{
-        public static List<Mossa> ParseMoveFile(string filename){
+    public static class Utility
+    {
+        public static List<Mossa> ParseMoveFile(string filename)
+        {
             List<Mossa> ret = new List<Mossa>();
             string[] lines = System.IO.File.ReadAllLines(filename);
-            foreach (string line in lines){
+            foreach (string line in lines)
+            {
                 string[] parts = line.Split(',');
                 string name = parts[0];
                 int type = int.Parse(parts[1]);
                 float accuracy = float.Parse(parts[2]);
                 float power = float.Parse(parts[3]);
                 List<string> status = new List<string>();
-                for (int i = 4; i < parts.Length; i++){
+                for (int i = 4; i < parts.Length; i++)
+                {
                     status.Add(parts[i]);
                 }
                 ret.Add(new Mossa(name, type, accuracy, power, status));
@@ -112,10 +120,12 @@ namespace merluzzi
             return ret;
         }
 
-        public static List<Merluzzo> ParseMerluzzoFile(string filename, List<Mossa> moves){
+        public static List<Merluzzo> ParseMerluzzoFile(string filename, List<Mossa> moves)
+        {
             List<Merluzzo> ret = new List<Merluzzo>();
             string[] lines = System.IO.File.ReadAllLines(filename);
-            foreach (string line in lines){
+            foreach (string line in lines)
+            {
                 string[] parts = line.Split(',');
                 string nome = parts[0];
                 float lunghezza = float.Parse(parts[1]);
@@ -123,23 +133,30 @@ namespace merluzzi
                 float omega3 = float.Parse(parts[3]);
                 int n = int.Parse(parts[4]);
                 int hpmax = int.Parse(parts[5]);
-                for (int i = 6; i < parts.Length; i++){
+                for (int i = 6; i < parts.Length; i++)
+                {
                     string moveName = parts[i];
                     Mossa move = moves.Find(m => m.name == moveName);
-                    if (move != null){
+                    if (move != null)
+                    {
                         ret.Last().mosse.Add(move);
                     }
                 }
-                ret.Add(new Merluzzo(new List<Mossa>(), nome, lunghezza, peso, omega3, n, hpmax));
+                Merluzzo mret = new Merluzzo(new List<Mossa>(), nome, lunghezza, peso, omega3, n, hpmax);
+                mret.DetStats();
+                ret.Add(mret);
             }
             return ret;
         }
 
-        public static void SaveMerluzzoFile(string filename, List<Merluzzo> merluzzos){
+        public static void SaveMerluzzoFile(string filename, List<Merluzzo> merluzzos)
+        {
             List<string> lines = new List<string>();
-            foreach (Merluzzo m in merluzzos){
+            foreach (Merluzzo m in merluzzos)
+            {
                 string line = $"{m.Nome},{m.lunghezza},{m.peso},{m.omega3},{m.numerator},{m.hpmax}";
-                foreach (Mossa move in m.mosse){
+                foreach (Mossa move in m.mosse)
+                {
                     line += $",{move.name}";
                 }
                 lines.Add(line);
@@ -147,17 +164,20 @@ namespace merluzzi
             System.IO.File.WriteAllLines(filename, lines);
         }
 
-        public static void SaveMoveFile(string filename, List<Mossa> moves){
+        public static void SaveMoveFile(string filename, List<Mossa> moves)
+        {
             List<string> lines = new List<string>();
-            foreach (Mossa m in moves){
+            foreach (Mossa m in moves)
+            {
                 string line = $"{m.name},{m.type},{m.accuracy},{m.power}";
-                foreach (string status in m.status){
+                foreach (string status in m.status)
+                {
                     line += $",{status}";
                 }
                 lines.Add(line);
             }
             System.IO.File.WriteAllLines(filename, lines);
         }
-        
+
     }
 }
