@@ -53,7 +53,7 @@ namespace FrancoMarket
             string input = usernameInput.Text;
             string passInput = passwordInput.Text;
 
-            if (input == "admin" && Hash(passInput) == passWord)
+            if (input == "admin" && Hash.Encrypt256(passInput) == passWord)
             {
                 onLogInAccept();
             }
@@ -74,7 +74,7 @@ namespace FrancoMarket
 
         private void access_Click(object sender, EventArgs e)
         {
-            if (Hash(passwordBox.Text) == passWord)
+            if (Hash.Encrypt256(passwordBox.Text) == passWord)
             {
                 onAdminAccept();
             }
@@ -97,21 +97,6 @@ namespace FrancoMarket
             admin.menu = this;
             admin.Show();
             this.Hide();
-        }
-
-        private static string Hash(string input)
-        {
-            using (SHA256 sha256 = SHA256.Create())
-            {
-                byte[] bytes = Encoding.UTF8.GetBytes(input);
-                byte[] hashBytes = sha256.ComputeHash(bytes);
-                StringBuilder builder = new StringBuilder();
-                foreach (byte b in hashBytes)
-                {
-                    builder.Append(b.ToString());
-                }
-                return builder.ToString();
-            }
         }
     }
 }
