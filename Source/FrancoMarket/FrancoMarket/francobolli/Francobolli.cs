@@ -22,6 +22,7 @@ namespace FrancoMarket
             this.valore = valore;
             this.nome = nome;
             this.valuta = valuta;
+            this.id = id;
         }
     }
     public class Collezione {
@@ -72,10 +73,10 @@ namespace FrancoMarket
             List<string> lines = new List<string>();
             foreach (Francobollo f in Francobolli)
             {
-                string info = f.nome + f.valore.ToString() + f.valuta + f.id;
+                string info = $"{f.nome},{f.valore},{f.valuta},{f.id}";
                 lines.Add(info);
-                System.IO.File.WriteAllLines(percorso, lines);
             }
+            System.IO.File.WriteAllLines(percorso, lines);
         }
         public void load(string percorso)
         {
