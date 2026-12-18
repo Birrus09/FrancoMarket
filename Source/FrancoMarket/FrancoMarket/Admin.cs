@@ -25,7 +25,7 @@ namespace FrancoMarket
         string codOmega;
         string codWeight;
 
-
+        CollezioneDev coll = new CollezioneDev();
 
         public Admin()
         {
@@ -60,6 +60,14 @@ namespace FrancoMarket
         private void stampValueBox_ValueChanged(object sender, EventArgs e)
         {
             stampValue = (float)stampValueBox.Value;
+        }
+
+        private void createStamp_Click(object sender, EventArgs e)
+        {
+            Francobollo f = new Francobollo(stampValue, stampName, stampCurrency, stampCode);
+            coll.Francobolli.Add(f);
+
+            coll.save(Path.Combine(Directory.GetCurrentDirectory(), "resources", "test.txt"));
         }
     }
 }
