@@ -83,6 +83,7 @@ namespace FrancoMarket
             createStamp.TabIndex = 2;
             createStamp.Text = "Create";
             createStamp.UseVisualStyleBackColor = true;
+            createStamp.Click += createStamp_Click;
             // 
             // stampValueBox
             // 
@@ -93,6 +94,7 @@ namespace FrancoMarket
             stampValueBox.Name = "stampValueBox";
             stampValueBox.Size = new Size(165, 28);
             stampValueBox.TabIndex = 5;
+            stampValueBox.ValueChanged += stampValueBox_ValueChanged;
             // 
             // stampCodeBox
             // 
@@ -101,6 +103,7 @@ namespace FrancoMarket
             stampCodeBox.Name = "stampCodeBox";
             stampCodeBox.Size = new Size(165, 28);
             stampCodeBox.TabIndex = 9;
+            stampCodeBox.TextChanged += stampCodeBox_TextChanged;
             // 
             // title
             // 
@@ -110,7 +113,7 @@ namespace FrancoMarket
             title.ForeColor = Color.White;
             title.Location = new Point(350, 40);
             title.Name = "title";
-            title.Size = new Size(199, 39);
+            title.Size = new Size(200, 40);
             title.TabIndex = 16;
             title.Text = "Admin Editor";
             // 
@@ -147,6 +150,7 @@ namespace FrancoMarket
             stampCurrencyBox.Name = "stampCurrencyBox";
             stampCurrencyBox.Size = new Size(165, 28);
             stampCurrencyBox.TabIndex = 20;
+            stampCurrencyBox.TextChanged += stampCurrencyBox_TextChanged;
             // 
             // stampNameBox
             // 
@@ -155,6 +159,7 @@ namespace FrancoMarket
             stampNameBox.Name = "stampNameBox";
             stampNameBox.Size = new Size(165, 28);
             stampNameBox.TabIndex = 19;
+            stampNameBox.TextChanged += stampNameBox_TextChanged;
             // 
             // label10
             // 
