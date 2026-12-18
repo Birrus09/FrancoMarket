@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,9 +13,12 @@ namespace FrancoMarket
     public partial class Modes : Form
     {
         public Menu menu;
+        public string name;
         public Modes()
         {
             InitializeComponent();
+
+            naame.Text = name;
         }
 
         private void Modes_FormClosed(object sender, FormClosedEventArgs e)
