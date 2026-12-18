@@ -29,30 +29,32 @@ namespace FrancoMarket
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            naame = new Label();
+            label1 = new Label();
             user = new Label();
+            nameLabel = new Label();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.BackColor = Color.Turquoise;
-            panel1.Controls.Add(naame);
+            panel1.Controls.Add(nameLabel);
+            panel1.Controls.Add(label1);
             panel1.Controls.Add(user);
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(400, 710);
             panel1.TabIndex = 1;
             // 
-            // naame
+            // label1
             // 
-            naame.AutoSize = true;
-            naame.Font = new Font("Yu Gothic", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            naame.Location = new Point(41, 44);
-            naame.Name = "naame";
-            naame.Size = new Size(75, 31);
-            naame.TabIndex = 8;
-            naame.Text = "name";
+            label1.AutoSize = true;
+            label1.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(29, 95);
+            label1.Name = "label1";
+            label1.Size = new Size(257, 24);
+            label1.TabIndex = 9;
+            label1.Text = "Feared betting man of the east";
             // 
             // user
             // 
@@ -60,9 +62,19 @@ namespace FrancoMarket
             user.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             user.Location = new Point(12, 21);
             user.Name = "user";
-            user.Size = new Size(110, 23);
+            user.Size = new Size(110, 24);
             user.TabIndex = 7;
             user.Text = "Logged in as";
+            // 
+            // nameLabel
+            // 
+            nameLabel.AutoSize = true;
+            nameLabel.Font = new Font("Sitka Small", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nameLabel.Location = new Point(57, 45);
+            nameLabel.Name = "nameLabel";
+            nameLabel.Size = new Size(89, 35);
+            nameLabel.TabIndex = 10;
+            nameLabel.Text = "label2";
             // 
             // Modes
             // 
@@ -82,7 +94,8 @@ namespace FrancoMarket
         #endregion
 
         private Panel panel1;
-        private Label naame;
         private Label user;
+        private Label label1;
+        private Label nameLabel;
     }
 }
