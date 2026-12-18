@@ -29,11 +29,21 @@ namespace FrancoMarket
 
 
 
-            string usersPath = "/resources/Users";
+            string usersPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Users");
             if (Directory.Exists(usersPath))
             {
                 users = new DirectoryInfo(usersPath).GetDirectories().Select(directory => directory.Name).ToList();
             }
+            /*string hi = " ";
+            foreach (var item in users)
+            {
+                hi += $"{item}\n";
+            }
+            if(users.Count == 0)
+            {
+                hi = "empty";
+            }
+            MessageBox.Show(hi);*/
         }
 
         private void adminButton_Click(object sender, EventArgs e)
@@ -92,6 +102,7 @@ namespace FrancoMarket
         {
             Modes mode = new Modes();
             mode.menu = this;
+            mode.name = usernameInput.Text;
             mode.Show();
             this.Hide();
         }
