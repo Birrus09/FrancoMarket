@@ -115,7 +115,7 @@ namespace FrancoMarket
         {
             Modes mode = new Modes();
             mode.menu = this;
-            mode.name = input;
+            mode.setName(input);
             mode.Show();
             this.Hide();
         }
