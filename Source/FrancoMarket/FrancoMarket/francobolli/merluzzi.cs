@@ -223,7 +223,7 @@ namespace merluzzi
             }
 
 
-            for (int i = 0; i < 2 + (int)(RandomGen.IntervalF((float)(ELO/(2*ELO), ELO/(ELO + 3000.0f), ref seed)* 2); i++)
+            for (int i = 0; i < 2 + (int)(RandomGen.IntervalF((float)(ELO/(2*ELO)), ELO/(ELO + 3000.0f), ref seed)* 2); i++)
             {
                 int Randomindex = RandomGen.Interval(0, Mnames.Length, ref seed);
                 Mosse.Add(new Mossa(Mnames[Randomindex], Mtype[Randomindex], Mpow[Randomindex], Macc[Randomindex], Mstat[Randomindex]));
