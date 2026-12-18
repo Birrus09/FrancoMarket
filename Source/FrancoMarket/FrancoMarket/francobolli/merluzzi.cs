@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using FrancoMarket;
 
 namespace merluzzi
 {
@@ -177,6 +178,69 @@ namespace merluzzi
                 lines.Add(line);
             }
             System.IO.File.WriteAllLines(filename, lines);
+        }
+
+
+        public static Merluzzo GenerateMerluzzo(int ELO)
+        {
+            int seed = Environment.TickCount;
+            string[] names = System.IO.File.ReadAllText("../resources/merluzziname.txt").Split(",");
+            
+
+            List<Mossa> Mosse = new List<Mossa>();
+            
+            string[] Mnames = System.IO.File.ReadAllText("../resources/mosse/name.txt").Split(",");
+            string[] Mtypes = System.IO.File.ReadAllText("../resources/mosse/type.txt").Split(",");
+            List<int> Mtype = new List<int>();
+            foreach (string Mp in Mtypes)
+            {
+                Mtype.Add(int.Parse(Mp));
+            }
+            string[] Mpows = System.IO.File.ReadAllText("../resources/mosse/power.txt").Split(",");
+            List<int> Mpow = new List<int>();
+            foreach (string Mp in Mpows)
+            {
+                Mpow.Add(int.Parse(Mp));
+            }
+            string[] Maccs = System.IO.File.ReadAllText("../resources/mosse/accuracy.txt").Split(",");
+            List<float> Macc = new List<float>();
+            foreach (string Ma in Maccs)
+            {
+                Macc.Add(float.Parse(Ma));
+            }
+
+            List<List<string>> Mstat = new List<List<string>>();
+            int counter = 0;
+            foreach (string linea in System.IO.File.ReadAllLines("../resources/mosse/status"){
+                string[] lines = linea.Split(",");
+                int counter2 = 0;
+                foreach (string lineb in lines)
+                {
+                    Mstat[counter][counter2] = lineb;
+                    counter2++;
+                }
+                counter++;
+            }
+
+
+            for (int i = 0; i < 2 + (int)(RandomGen.IntervalF(0.0f, ELO/(ELO + 3000.0f), ref seed)* 2); i++)
+            {
+                int Randomindex = RandomGen.Interval(0, Mnames.Length, ref seed);
+                Mosse.Add(new Mossa(Mnames[Randomindex], Mtype[Randomindex], Mpow[Randomindex], Macc[Randomindex], Mstat[Randomindex]));
+            }
+
+
+            //distribuzione gaussiana polarizzata verso ELO/ELOMAX * NMOSSE per selezionare le mosse di un merluzzo
+            //TODO in v 0.3
+
+
+
+
+            //                                          please don't look at this                                                                                                                           i'll fix this in v3.0                                  
+            Merluzzo Mer = new Merluzzo(Mosse, names[RandomGen.Interval(0, 9, ref seed)], RandomGen.IntervalF(1.0f, (float)Math.Log2(ELO), ref seed), RandomGen.IntervalF(2.0f, (float)Math.Log2(ELO) * 2.0f, ref seed), 0.5, seed, 0);
+            Mer.DetStats();
+
+            return Mer
         }
 
     }
