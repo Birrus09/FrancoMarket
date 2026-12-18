@@ -43,6 +43,10 @@ namespace FrancoMarket
             label3 = new Label();
             user = new Label();
             panel2 = new Panel();
+            button1 = new Button();
+            skillBox = new CheckedListBox();
+            label4 = new Label();
+            label5 = new Label();
             codSpriteBox = new TextBox();
             label12 = new Label();
             codOmegaBox = new TextBox();
@@ -55,6 +59,7 @@ namespace FrancoMarket
             label11 = new Label();
             codWeightBox = new NumericUpDown();
             codNameBox = new TextBox();
+            codHealthBox = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)stampValueBox).BeginInit();
             panel1.SuspendLayout();
@@ -62,6 +67,7 @@ namespace FrancoMarket
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)codPreview).BeginInit();
             ((System.ComponentModel.ISupportInitialize)codWeightBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)codHealthBox).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
@@ -204,6 +210,11 @@ namespace FrancoMarket
             // panel2
             // 
             panel2.BackColor = Color.Aquamarine;
+            panel2.Controls.Add(codHealthBox);
+            panel2.Controls.Add(button1);
+            panel2.Controls.Add(skillBox);
+            panel2.Controls.Add(label4);
+            panel2.Controls.Add(label5);
             panel2.Controls.Add(codSpriteBox);
             panel2.Controls.Add(label12);
             panel2.Controls.Add(codOmegaBox);
@@ -221,30 +232,72 @@ namespace FrancoMarket
             panel2.Size = new Size(450, 460);
             panel2.TabIndex = 18;
             // 
+            // button1
+            // 
+            button1.Font = new Font("Sitka Banner", 9.749999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button1.Location = new Point(300, 160);
+            button1.Name = "button1";
+            button1.Size = new Size(100, 24);
+            button1.TabIndex = 37;
+            button1.Text = "Show";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // skillBox
+            // 
+            skillBox.FormattingEnabled = true;
+            skillBox.Items.AddRange(new object[] { "TBD", "TBD", "TBD" });
+            skillBox.Location = new Point(250, 195);
+            skillBox.Name = "skillBox";
+            skillBox.Size = new Size(120, 94);
+            skillBox.TabIndex = 36;
+            skillBox.Visible = false;
+            skillBox.SelectedIndexChanged += checkedListBox1_SelectedIndexChanged;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Sitka Small", 12F);
+            label4.Location = new Point(222, 125);
+            label4.Name = "label4";
+            label4.Size = new Size(64, 24);
+            label4.TabIndex = 33;
+            label4.Text = "Health";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Sitka Small", 12F);
+            label5.Location = new Point(222, 160);
+            label5.Name = "label5";
+            label5.Size = new Size(62, 24);
+            label5.TabIndex = 32;
+            label5.Text = "Moves";
+            // 
             // codSpriteBox
             // 
-            codSpriteBox.Font = new Font("Sitka Banner", 12F);
-            codSpriteBox.Location = new Point(201, 109);
+            codSpriteBox.Font = new Font("Sitka Banner", 9.749999F);
+            codSpriteBox.Location = new Point(100, 126);
             codSpriteBox.Name = "codSpriteBox";
-            codSpriteBox.Size = new Size(165, 28);
+            codSpriteBox.Size = new Size(100, 24);
             codSpriteBox.TabIndex = 31;
             // 
             // label12
             // 
             label12.AutoSize = true;
-            label12.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label12.Location = new Point(81, 109);
+            label12.Font = new Font("Sitka Small", 12F);
+            label12.Location = new Point(20, 125);
             label12.Name = "label12";
-            label12.Size = new Size(70, 28);
+            label12.Size = new Size(60, 24);
             label12.TabIndex = 30;
             label12.Text = "Sprite";
             // 
             // codOmegaBox
             // 
-            codOmegaBox.Font = new Font("Sitka Banner", 12F);
-            codOmegaBox.Location = new Point(201, 214);
+            codOmegaBox.Font = new Font("Sitka Banner", 9.749999F);
+            codOmegaBox.Location = new Point(100, 231);
             codOmegaBox.Name = "codOmegaBox";
-            codOmegaBox.Size = new Size(165, 28);
+            codOmegaBox.Size = new Size(100, 24);
             codOmegaBox.TabIndex = 29;
             // 
             // codPreview
@@ -257,10 +310,10 @@ namespace FrancoMarket
             // 
             // codLengthBox
             // 
-            codLengthBox.Font = new Font("Sitka Banner", 12F);
-            codLengthBox.Location = new Point(201, 179);
+            codLengthBox.Font = new Font("Sitka Banner", 9.749999F);
+            codLengthBox.Location = new Point(100, 196);
             codLengthBox.Name = "codLengthBox";
-            codLengthBox.Size = new Size(165, 28);
+            codLengthBox.Size = new Size(100, 24);
             codLengthBox.TabIndex = 28;
             // 
             // createCod
@@ -272,62 +325,72 @@ namespace FrancoMarket
             createCod.TabIndex = 22;
             createCod.Text = "Create";
             createCod.UseVisualStyleBackColor = true;
+            createCod.Click += createCod_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(81, 249);
+            label1.Font = new Font("Sitka Small", 12F);
+            label1.Location = new Point(20, 265);
             label1.Name = "label1";
-            label1.Size = new Size(80, 28);
+            label1.Size = new Size(67, 24);
             label1.TabIndex = 27;
             label1.Text = "Weight";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(81, 214);
+            label2.Font = new Font("Sitka Small", 12F);
+            label2.Location = new Point(20, 230);
             label2.Name = "label2";
-            label2.Size = new Size(88, 28);
+            label2.Size = new Size(74, 24);
             label2.TabIndex = 26;
             label2.Text = "Omega3";
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label8.Location = new Point(81, 179);
+            label8.Font = new Font("Sitka Small", 12F);
+            label8.Location = new Point(20, 195);
             label8.Name = "label8";
-            label8.Size = new Size(78, 28);
+            label8.Size = new Size(65, 24);
             label8.TabIndex = 25;
             label8.Text = "Length";
             // 
             // label11
             // 
             label11.AutoSize = true;
-            label11.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label11.Location = new Point(81, 144);
+            label11.Font = new Font("Sitka Small", 12F);
+            label11.Location = new Point(20, 160);
             label11.Name = "label11";
-            label11.Size = new Size(68, 28);
+            label11.Size = new Size(56, 24);
             label11.TabIndex = 24;
             label11.Text = "Name";
             // 
             // codWeightBox
             // 
-            codWeightBox.Font = new Font("Sitka Banner", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            codWeightBox.Location = new Point(201, 249);
+            codWeightBox.Font = new Font("Sitka Banner", 9.749999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            codWeightBox.Location = new Point(100, 266);
             codWeightBox.Name = "codWeightBox";
-            codWeightBox.Size = new Size(165, 28);
+            codWeightBox.Size = new Size(100, 24);
             codWeightBox.TabIndex = 22;
             // 
             // codNameBox
             // 
-            codNameBox.Font = new Font("Sitka Banner", 12F);
-            codNameBox.Location = new Point(201, 144);
+            codNameBox.Font = new Font("Sitka Banner", 9.749999F);
+            codNameBox.Location = new Point(100, 161);
             codNameBox.Name = "codNameBox";
-            codNameBox.Size = new Size(165, 28);
+            codNameBox.Size = new Size(100, 24);
             codNameBox.TabIndex = 23;
+            // 
+            // codHealthBox
+            // 
+            codHealthBox.Font = new Font("Sitka Banner", 9.749999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            codHealthBox.Location = new Point(300, 125);
+            codHealthBox.Name = "codHealthBox";
+            codHealthBox.Size = new Size(100, 24);
+            codHealthBox.TabIndex = 38;
+            codHealthBox.ValueChanged += codHealthBox_TextChanged;
             // 
             // Admin
             // 
@@ -351,6 +414,7 @@ namespace FrancoMarket
             panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)codPreview).EndInit();
             ((System.ComponentModel.ISupportInitialize)codWeightBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)codHealthBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -383,5 +447,10 @@ namespace FrancoMarket
         private Label label11;
         private NumericUpDown codWeightBox;
         private TextBox codNameBox;
+        private Label label4;
+        private Label label5;
+        private CheckedListBox skillBox;
+        private Button button1;
+        private NumericUpDown codHealthBox;
     }
 }
