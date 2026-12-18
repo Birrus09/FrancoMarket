@@ -20,16 +20,18 @@ namespace FrancoMarket
         bool adminEn = false;
         bool loginEn = false;
         string passWord = "121841172071319816311418751232150107230017121022820352291092021191891421701822020132250";
-        List<string> users = new List<string>();
+        //List<string> users = new List<string>();
         public Menu()
         {
             InitializeComponent();
             passwordBox.PasswordChar = '*';
             passwordInput.PasswordChar = '*';
 
-            string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "resources", "names.json");
+
+
+            /*string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "resources", "names.json");
             string son = File.ReadAllText(filePath);
-            users = JsonSerializer.Deserialize<List<string>>(son);
+            users = JsonSerializer.Deserialize<List<string>>(son);*/
         }
 
         private void adminButton_Click(object sender, EventArgs e)
@@ -59,7 +61,7 @@ namespace FrancoMarket
             }
             else
             {
-                if (users.Contains(input))
+                /*if (users.Contains(input))
                 {
                     onLogInAccept();
                 }
@@ -68,7 +70,7 @@ namespace FrancoMarket
                     MessageBox.Show("Invalid credentials");
                     passwordInput.Text = "";
                     usernameInput.Text = "";
-                }
+                }*/
             }
         }
 
