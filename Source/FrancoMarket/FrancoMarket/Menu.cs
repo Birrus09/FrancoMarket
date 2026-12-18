@@ -21,6 +21,8 @@ namespace FrancoMarket
         bool loginEn = false;
         string passWord = "121841172071319816311418751232150107230017121022820352291092021191891421701822020132250";
         List<string> users = new List<string>();
+
+        string usersPath;
         public Menu()
         {
             InitializeComponent();
@@ -29,7 +31,7 @@ namespace FrancoMarket
 
 
 
-            string usersPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Users");
+            usersPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Users");
             if (Directory.Exists(usersPath))
             {
                 users = new DirectoryInfo(usersPath).GetDirectories().Select(directory => directory.Name).ToList();
@@ -69,20 +71,31 @@ namespace FrancoMarket
 
             if (input == "admin" && Hash.Encrypt256(passInput) == passWord)
             {
-                onLogInAccept();
+                onLogInAccept(input);
             }
             else
             {
-                /*if (users.Contains(input))
+                if (users.Contains(input))
                 {
-                    onLogInAccept();
+                    string path = Path.Combine(usersPath, input, "PWD.txt");
+                    string pass = System.IO.File.ReadAllText(path);
+                    if (Hash.Encrypt256(passInput) == pass)
+                    {
+                        onLogInAccept(input);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Invalid credentials");
+                        passwordInput.Text = "";
+                        usernameInput.Text = "";
+                    }
                 }
                 else
                 {
                     MessageBox.Show("Invalid credentials");
                     passwordInput.Text = "";
                     usernameInput.Text = "";
-                }*/
+                }
             }
         }
 
@@ -98,11 +111,11 @@ namespace FrancoMarket
                 passwordBox.Text = "";
             }
         }
-        private void onLogInAccept()
+        private void onLogInAccept(string input)
         {
             Modes mode = new Modes();
             mode.menu = this;
-            mode.name = usernameInput.Text;
+            mode.name = input;
             mode.Show();
             this.Hide();
         }
