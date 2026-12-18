@@ -17,13 +17,16 @@ namespace FrancoMarket
         public Modes()
         {
             InitializeComponent();
-
-            naame.Text = name;
         }
 
         private void Modes_FormClosed(object sender, FormClosedEventArgs e)
         {
             menu.Show();
+        }
+        public void setName(string n)
+        {
+            name = n;
+            nameLabel.Text = name;
         }
     }
 }
