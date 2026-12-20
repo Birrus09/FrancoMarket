@@ -4,10 +4,14 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing;
 using System.Linq;
+using System.Resources;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.DataFormats;
 
 namespace FrancoMarket
 {
@@ -28,10 +32,14 @@ namespace FrancoMarket
         float codHealth;
 
         CollezioneDev coll = new CollezioneDev();
+        string stampPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Francobolli.json");
+
+        ResourceManager rm = new ResourceManager("FrancoMarket.Admin", typeof(Admin).Assembly);
 
         public Admin()
         {
             InitializeComponent();
+            coll.load(stampPath);
         }
 
         private void Admin_FormClosed(object sender, FormClosedEventArgs e)
@@ -47,6 +55,16 @@ namespace FrancoMarket
         private void stampCodeBox_TextChanged(object sender, EventArgs e)
         {
             stampCode = stampCodeBox.Text;
+            object image = rm.GetObject(stampCode);
+
+            if (image is Image img)
+            {
+                stampPreview.Image = img;
+            }
+            else
+            {
+                stampPreview.Image = null;
+            }
         }
 
         private void stampNameBox_TextChanged(object sender, EventArgs e)
@@ -68,8 +86,7 @@ namespace FrancoMarket
         {
             Francobollo f = new Francobollo(stampValue, stampName, stampCurrency, stampCode);
             coll.Francobolli.Add(f);
-
-            coll.save(Path.Combine(Directory.GetCurrentDirectory(), "resources", "test.txt"));
+            coll.save(stampPath);
         }
 
         private void createCod_Click(object sender, EventArgs e)
