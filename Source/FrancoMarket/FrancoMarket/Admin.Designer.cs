@@ -43,6 +43,7 @@ namespace FrancoMarket
             label3 = new Label();
             user = new Label();
             panel2 = new Panel();
+            codHealthBox = new NumericUpDown();
             button1 = new Button();
             skillBox = new CheckedListBox();
             label4 = new Label();
@@ -59,15 +60,14 @@ namespace FrancoMarket
             label11 = new Label();
             codWeightBox = new NumericUpDown();
             codNameBox = new TextBox();
-            codHealthBox = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)stampValueBox).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)stampPreview).BeginInit();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)codHealthBox).BeginInit();
             ((System.ComponentModel.ISupportInitialize)codPreview).BeginInit();
             ((System.ComponentModel.ISupportInitialize)codWeightBox).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)codHealthBox).BeginInit();
             SuspendLayout();
             // 
             // pictureBox1
@@ -146,6 +146,7 @@ namespace FrancoMarket
             stampPreview.Location = new Point(45, 299);
             stampPreview.Name = "stampPreview";
             stampPreview.Size = new Size(150, 150);
+            stampPreview.SizeMode = PictureBoxSizeMode.Zoom;
             stampPreview.TabIndex = 21;
             stampPreview.TabStop = false;
             // 
@@ -232,6 +233,15 @@ namespace FrancoMarket
             panel2.Size = new Size(450, 460);
             panel2.TabIndex = 18;
             // 
+            // codHealthBox
+            // 
+            codHealthBox.Font = new Font("Sitka Banner", 9.749999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            codHealthBox.Location = new Point(300, 125);
+            codHealthBox.Name = "codHealthBox";
+            codHealthBox.Size = new Size(100, 24);
+            codHealthBox.TabIndex = 38;
+            codHealthBox.ValueChanged += codHealthBox_TextChanged;
+            // 
             // button1
             // 
             button1.Font = new Font("Sitka Banner", 9.749999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -305,6 +315,7 @@ namespace FrancoMarket
             codPreview.Location = new Point(250, 299);
             codPreview.Name = "codPreview";
             codPreview.Size = new Size(150, 150);
+            codPreview.SizeMode = PictureBoxSizeMode.Zoom;
             codPreview.TabIndex = 22;
             codPreview.TabStop = false;
             // 
@@ -383,15 +394,6 @@ namespace FrancoMarket
             codNameBox.Size = new Size(100, 24);
             codNameBox.TabIndex = 23;
             // 
-            // codHealthBox
-            // 
-            codHealthBox.Font = new Font("Sitka Banner", 9.749999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            codHealthBox.Location = new Point(300, 125);
-            codHealthBox.Name = "codHealthBox";
-            codHealthBox.Size = new Size(100, 24);
-            codHealthBox.TabIndex = 38;
-            codHealthBox.ValueChanged += codHealthBox_TextChanged;
-            // 
             // Admin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -412,9 +414,9 @@ namespace FrancoMarket
             ((System.ComponentModel.ISupportInitialize)stampPreview).EndInit();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)codHealthBox).EndInit();
             ((System.ComponentModel.ISupportInitialize)codPreview).EndInit();
             ((System.ComponentModel.ISupportInitialize)codWeightBox).EndInit();
-            ((System.ComponentModel.ISupportInitialize)codHealthBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
