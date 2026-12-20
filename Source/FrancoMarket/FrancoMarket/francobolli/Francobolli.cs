@@ -73,7 +73,7 @@ namespace FrancoMarket
             List<string> lines = new List<string>();
             foreach (Francobollo f in Francobolli)
             {
-                string info = $"{{\"{f.id}\",\"{f.nome}\",{f.valore},\"{f.valuta}\"}}";
+                string info = $"{{\"{f.id}\", \"{f.nome}\", {f.valore}, \"{f.valuta}\"}}";
                 lines.Add(info);
             }
             System.IO.File.WriteAllLines(percorso, lines);
