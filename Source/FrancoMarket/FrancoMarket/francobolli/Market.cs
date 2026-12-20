@@ -337,13 +337,13 @@ namespace Market
     public class FMarket
     {
         public List<Utente> Players;
-        public List<Utente> Active_Players;
+        public List<Utente> Queued_Players;
 
 
         public (int, int) Matchup(Utente p1)
         {
-            Active_Players.Sort((a, b) => b.ELO.CompareTo(a.ELO));
-            int index = Active_Players.FindIndex(p => p == p1);
+            Queued_Players.Sort((a, b) => b.ELO.CompareTo(a.ELO));
+            int index = Queued_Players.FindIndex(p => p == p1);
             if (index == 0)
             {
                 return (index, index + 1);
@@ -354,8 +354,8 @@ namespace Market
         public int Game(int p1, int p2)
         {
             int winner = 0;
-            Utente P1 = Active_Players[p1];
-            Utente P2 = Active_Players[p2];
+            Utente P1 = Queued_Players[p1];
+            Utente P2 = Queued_Players[p2];
 
             Gamec G = new Gamec(P1.squadra, P2.squadra);
             winner = G.PlayGame(P1, P2);
