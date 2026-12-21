@@ -26,10 +26,9 @@ namespace FrancoMarket
 
         string codSprite;
         string codName;
-        string codLength;
-        string codOmega;
-        string codWeight;
-        float codHealth;
+        float codLength;
+        float codOmega;
+        float codWeight;
 
         CollezioneDev coll = new CollezioneDev();
         string stampPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Francobolli.json");
@@ -118,12 +117,32 @@ namespace FrancoMarket
         private void button1_Click(object sender, EventArgs e)
         {
             listEnabled = !listEnabled;
-            skillBox.Visible = listEnabled;
         }
 
-        private void codHealthBox_TextChanged(object sender, EventArgs e)
+        private void codNameBox_TextChanged(object sender, EventArgs e)
         {
-            codHealth = (float)codHealthBox.Value;
+            codName = codNameBox.Text;
+        }
+
+        private void codLengthBox_ValueChanged(object sender, EventArgs e)
+        {
+            codLength = (float)codLengthBox.Value;
+        }
+
+        private void codOmegaBox_ValueChanged(object sender, EventArgs e)
+        {
+            codOmega = (float)codOmegaBox.Value;
+        }
+
+        private void codWeightBox_ValueChanged(object sender, EventArgs e)
+        {
+            codWeight = (float)codWeightBox.Value;
+        }
+
+        private void adv_Click(object sender, EventArgs e)
+        {
+            Advanced adanced = new Advanced();
+            adanced.ShowDialog();
         }
     }
 }

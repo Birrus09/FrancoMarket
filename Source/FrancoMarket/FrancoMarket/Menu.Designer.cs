@@ -82,7 +82,7 @@ namespace FrancoMarket
             user.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             user.Location = new Point(7, 28);
             user.Name = "user";
-            user.Size = new Size(91, 24);
+            user.Size = new Size(91, 23);
             user.TabIndex = 6;
             user.Text = "Username";
             // 
@@ -91,7 +91,7 @@ namespace FrancoMarket
             usernameInput.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             usernameInput.Location = new Point(100, 25);
             usernameInput.Name = "usernameInput";
-            usernameInput.Size = new Size(180, 27);
+            usernameInput.Size = new Size(180, 28);
             usernameInput.TabIndex = 5;
             // 
             // login
@@ -114,7 +114,7 @@ namespace FrancoMarket
             word.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             word.Location = new Point(7, 72);
             word.Name = "word";
-            word.Size = new Size(87, 24);
+            word.Size = new Size(87, 23);
             word.TabIndex = 1;
             word.Text = "Password";
             // 
@@ -123,7 +123,7 @@ namespace FrancoMarket
             passwordInput.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             passwordInput.Location = new Point(100, 69);
             passwordInput.Name = "passwordInput";
-            passwordInput.Size = new Size(180, 27);
+            passwordInput.Size = new Size(180, 28);
             passwordInput.TabIndex = 0;
             // 
             // adminPanel
@@ -158,7 +158,7 @@ namespace FrancoMarket
             pass.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             pass.Location = new Point(60, 13);
             pass.Name = "pass";
-            pass.Size = new Size(87, 24);
+            pass.Size = new Size(87, 23);
             pass.TabIndex = 1;
             pass.Text = "Password";
             // 
@@ -167,7 +167,7 @@ namespace FrancoMarket
             passwordBox.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             passwordBox.Location = new Point(60, 40);
             passwordBox.Name = "passwordBox";
-            passwordBox.Size = new Size(180, 27);
+            passwordBox.Size = new Size(180, 28);
             passwordBox.TabIndex = 0;
             // 
             // adminButton
@@ -216,6 +216,9 @@ namespace FrancoMarket
             BackColor = Color.PaleTurquoise;
             ClientSize = new Size(864, 641);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximumSize = new Size(880, 680);
+            MinimumSize = new Size(880, 680);
             Name = "Menu";
             Text = "Menu";
             panel1.ResumeLayout(false);
