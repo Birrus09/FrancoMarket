@@ -236,8 +236,8 @@ namespace merluzzi
 
 
 
-            //                                          please don't look at this                                                                                                                           i'll fix this in v3.0                                  
-            Merluzzo Mer = new Merluzzo(Mosse, names[RandomGen.Interval(0, 9, ref seed)], RandomGen.IntervalF(1.0f, (float)Math.Log2(ELO), ref seed), RandomGen.IntervalF(2.0f, (float)Math.Log2(ELO) * 2.0f, ref seed), 0.5f, seed, 0);
+            //                                                                                                                                                                                                  i'll fix this in v3.0                                  
+            Merluzzo Mer = new Merluzzo(Mosse, names[RandomGen.Interval(0, names.Length, ref seed)], RandomGen.IntervalF(1.0f, (float)Math.Log2(ELO), ref seed), RandomGen.IntervalF(2.0f, (float)Math.Log2(ELO) * 2.0f, ref seed), 0.5f, seed, 0);
             Mer.DetStats();
 
             return Mer;
