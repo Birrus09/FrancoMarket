@@ -84,9 +84,23 @@ namespace FrancoMarket
 
         private void createStamp_Click(object sender, EventArgs e)
         {
-            Francobollo f = new Francobollo(stampValue, stampName, stampCurrency, stampCode);
-            coll.Francobolli.Add(f);
-            coll.save(stampPath);
+            bool exists = false;
+            foreach (var item in coll.Francobolli)
+            {
+                bool check = item.exists(stampValue, stampName, stampCurrency, stampCode);
+                // MessageBox.Show($"Stamp exists: {check}\nWe compared:\n{stampCode}, {stampName}, {stampValue}, {stampCurrency}\nWith:\n{item.id}, {item.nome}, {item.valore}, {item.valuta}");
+                if (check)
+                {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists)
+            {
+                Francobollo f = new Francobollo(stampValue, stampName, stampCurrency, stampCode);
+                coll.Francobolli.Add(f);
+                coll.save(stampPath);
+            }
         }
 
         private void createCod_Click(object sender, EventArgs e)
