@@ -86,7 +86,7 @@ namespace Market
     }
     public class AI : Utente
     {
-        private int LastOfferValue;
+        private int LastOfferValue = 0;
         public AI(string nome, List<Merluzzo> merluzzi, Collezione Collezione, string device, Squad squadra, int ELO = 400) : base(nome, merluzzi, Collezione, device, squadra, ELO)
         {
             this.ELO = ELO;
@@ -135,13 +135,24 @@ namespace Market
         {
             //return the codes of offered francobolli separated by comma
             //check if the AI actually got them
-            LastOfferValue = 1;
-            return "1";
+            List<string> sortedIDs = new List();
+
         }
 
         public bool checkagreeance(string offer)
         {
-            //calcola il valore dei francobolli offerti rispetto a LastOfferValue
+            /* string[] ParsedBolli = offer.split(",");
+            float PerceivedValue = 0;
+            for (int i = 0; i < ParsedBolli.Length; i++){
+                if (!(Collezione.posseduti.find(ParsedBolli[i]))){
+                    PerceivedValue += Utility.ConvertValute(ParsedBolli[i].valuta) * 1.2f * ParsedBolli[i].valore;
+                }
+                else{
+                    PerceivedValue += Utility.ConvertValute(ParsedBolli[i].valuta) * 0.8f * ParsedBolli[i].valore;
+                }
+            }
+            */
+            //return sigmoide offsettata -0.4 di probabilità
             return true;
         }
 
