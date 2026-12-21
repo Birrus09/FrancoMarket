@@ -10,5 +10,5 @@ visual studio 2022 .NET framework 8.0
 Istruzioni d'uso:
 -aprire il file .sln
 -nel terminale di VS:
-  > cd .\FrancoMarket\
+  > cd .\FrancoMarket\\
   > dotnet run
