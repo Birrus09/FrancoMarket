@@ -24,6 +24,11 @@ namespace FrancoMarket
             this.valuta = valuta;
             this.id = id;
         }
+
+        public bool exists(float valore, string nome, string valuta, string id)
+        {
+            return this.valore == valore && this.nome == nome && this.valuta == valuta && this.id == id;
+        }
     }
     public class Collezione {
         public List<string> posseduti;
@@ -73,7 +78,13 @@ namespace FrancoMarket
             List<string> lines = new List<string>();
             foreach (Francobollo f in Francobolli)
             {
-                string info = $"{{\"{f.id}\", \"{f.nome}\", {f.valore}, \"{f.valuta}\"}}";
+                if (f.nome[0] == ' ') f.nome = f.nome.Remove(0, 1);
+                if (f.id[0] == ' ') f.id = f.id.Remove(0, 1);
+                if (f.valuta[0] == ' ') f.valuta = f.valuta.Remove(0, 1);
+                string val = f.valore.ToString(CultureInfo.InvariantCulture);
+                val = val.Replace(',', '.');
+
+                string info = $"{{\"{f.id}\", \"{f.nome}\", {val}, \"{f.valuta}\"}}";
                 lines.Add(info);
             }
             System.IO.File.WriteAllLines(percorso, lines);
@@ -83,8 +94,15 @@ namespace FrancoMarket
             string[] Temp = System.IO.File.ReadAllLines(percorso);
             foreach (string T in Temp)
             {
-                string[] parts = T.Trim('{', '}').Replace("\"", "").Split(',');
-                Francobollo f = new Francobollo(float.Parse(parts[2]),parts[1],parts[3],parts[0]);
+                string[] parts = T.Trim('{', '}', ' ').Replace("\"", "").Split(',');
+                string val = parts[2].Replace('.', ',');
+                float valore = float.Parse(val, CultureInfo.InvariantCulture);
+
+                if (parts[1][0] == ' ') parts[1] = parts[1].Remove(0, 1);
+                if (parts[0][0] == ' ') parts[0] = parts[0].Remove(0, 1);
+                if (parts[3][0] == ' ') parts[3] = parts[3].Remove(0, 1);
+
+                Francobollo f = new Francobollo(valore,parts[1],parts[3],parts[0]);
                 Francobolli.Add(f);
             }
         }
