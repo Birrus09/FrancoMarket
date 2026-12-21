@@ -5,3 +5,10 @@ Questo è il source code della versione server giocabile in LAN, i wrapper per l
 
 
 visual studio 2022 .NET framework 8.0
+
+
+- Istruzioni d'uso:
+aprire il file .sln
+nel terminale di VS:
+  cd .\FrancoMarket\
+  dotnet run
