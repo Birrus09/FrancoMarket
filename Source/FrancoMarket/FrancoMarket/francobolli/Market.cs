@@ -128,7 +128,7 @@ namespace Market
                     }
             }
 
-            return "0,0";
+            return output;
         }
 
         public string OffriScommessa(string input)
