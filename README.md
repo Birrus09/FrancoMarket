@@ -11,4 +11,5 @@ Istruzioni d'uso:
 -aprire il file .sln
 -nel terminale di VS:
   > cd .\FrancoMarket\\
+ 
   > dotnet run
