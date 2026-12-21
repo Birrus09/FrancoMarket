@@ -16,8 +16,8 @@
 {"30", "giocatore del giappone di cui vergani non conosce il nome", 300, "yen"}
 {"45", "drago rosa nera", 4.76, "euro"}
 {"74", "SpyBrowserTM", 100, "cookies"}
-{"-1", "asilanom", 01, "isecnarf eril"}
-{"-2", "muisledolru", 02, "isecnarf eril"}
+{"-1", "asilanom", 1, "isecnarf eril"}
+{"-2", "muisledolru", 2, "isecnarf eril"}
 {"-3", "tenom", 71, "isecnarf eril"}
 {"y15", "burattino arnese macinatore gigante", 0.02, "euro"} 
 {"y39", "utopia", 1.09, "euro"}
