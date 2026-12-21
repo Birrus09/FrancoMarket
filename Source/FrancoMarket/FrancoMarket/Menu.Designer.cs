@@ -1,6 +1,6 @@
 namespace FrancoMarket
 {
-    partial class Modes
+    partial class Menu
     {
         /// <summary>
         /// Required designer variable.
@@ -28,171 +28,220 @@ namespace FrancoMarket
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Menu));
             panel1 = new Panel();
-            nameLabel = new Label();
-            label1 = new Label();
+            loginPanel = new Panel();
             user = new Label();
-            button2 = new Button();
-            button1 = new Button();
-            button3 = new Button();
-            button4 = new Button();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label5 = new Label();
+            usernameInput = new TextBox();
+            login = new Button();
+            word = new Label();
+            passwordInput = new TextBox();
+            adminPanel = new Panel();
+            access = new Button();
+            pass = new Label();
+            passwordBox = new TextBox();
+            adminButton = new Button();
+            pictureBox1 = new PictureBox();
+            loginButton = new Button();
             panel1.SuspendLayout();
+            loginPanel.SuspendLayout();
+            adminPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.BackColor = Color.Turquoise;
-            panel1.Controls.Add(label5);
-            panel1.Controls.Add(label4);
-            panel1.Controls.Add(label3);
-            panel1.Controls.Add(nameLabel);
-            panel1.Controls.Add(label1);
-            panel1.Controls.Add(user);
-            panel1.Location = new Point(0, 0);
+            panel1.Controls.Add(loginPanel);
+            panel1.Controls.Add(adminPanel);
+            panel1.Controls.Add(adminButton);
+            panel1.Controls.Add(pictureBox1);
+            panel1.Controls.Add(loginButton);
+            panel1.Location = new Point(230, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(400, 710);
-            panel1.TabIndex = 1;
+            panel1.Size = new Size(400, 880);
+            panel1.TabIndex = 0;
             // 
-            // nameLabel
+            // loginPanel
             // 
-            nameLabel.AutoSize = true;
-            nameLabel.Font = new Font("Sitka Small", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            nameLabel.Location = new Point(57, 45);
-            nameLabel.Name = "nameLabel";
-            nameLabel.Size = new Size(89, 35);
-            nameLabel.TabIndex = 10;
-            nameLabel.Text = "label2";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(29, 95);
-            label1.Name = "label1";
-            label1.Size = new Size(258, 23);
-            label1.TabIndex = 9;
-            label1.Text = "Feared betting man of the east";
+            loginPanel.BackColor = Color.LightSeaGreen;
+            loginPanel.Controls.Add(user);
+            loginPanel.Controls.Add(usernameInput);
+            loginPanel.Controls.Add(login);
+            loginPanel.Controls.Add(word);
+            loginPanel.Controls.Add(passwordInput);
+            loginPanel.Location = new Point(50, 470);
+            loginPanel.Name = "loginPanel";
+            loginPanel.Size = new Size(300, 150);
+            loginPanel.TabIndex = 5;
+            loginPanel.Visible = false;
             // 
             // user
             // 
             user.AutoSize = true;
             user.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            user.Location = new Point(12, 21);
+            user.Location = new Point(7, 28);
             user.Name = "user";
-            user.Size = new Size(110, 23);
-            user.TabIndex = 7;
-            user.Text = "Logged in as";
+            user.Size = new Size(91, 24);
+            user.TabIndex = 6;
+            user.Text = "Username";
             // 
-            // button2
+            // usernameInput
             // 
-            button2.Location = new Point(617, 204);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 3;
-            button2.Text = "Gioca";
-            button2.UseVisualStyleBackColor = true;
+            usernameInput.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            usernameInput.Location = new Point(100, 25);
+            usernameInput.Name = "usernameInput";
+            usernameInput.Size = new Size(180, 27);
+            usernameInput.TabIndex = 5;
             // 
-            // button1
+            // login
             // 
-            button1.Location = new Point(617, 123);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 2;
-            button1.Text = "Scommetti";
-            button1.UseVisualStyleBackColor = true;
+            login.BackColor = Color.Honeydew;
+            login.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            login.ForeColor = SystemColors.ControlText;
+            login.ImageAlign = ContentAlignment.TopLeft;
+            login.Location = new Point(100, 102);
+            login.Name = "login";
+            login.Size = new Size(100, 35);
+            login.TabIndex = 4;
+            login.Text = "Confirm";
+            login.UseVisualStyleBackColor = false;
+            login.Click += login_Click;
             // 
-            // button3
+            // word
             // 
-            button3.Location = new Point(563, 287);
-            button3.Name = "button3";
-            button3.Size = new Size(182, 23);
-            button3.TabIndex = 4;
-            button3.Text = "Lago dei merluzzi";
-            button3.UseVisualStyleBackColor = true;
+            word.AutoSize = true;
+            word.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            word.Location = new Point(7, 72);
+            word.Name = "word";
+            word.Size = new Size(87, 24);
+            word.TabIndex = 1;
+            word.Text = "Password";
             // 
-            // button4
+            // passwordInput
             // 
-            button4.Location = new Point(563, 354);
-            button4.Name = "button4";
-            button4.Size = new Size(182, 23);
-            button4.TabIndex = 5;
-            button4.Text = "Vedi collezione";
-            button4.UseVisualStyleBackColor = true;
+            passwordInput.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            passwordInput.Location = new Point(100, 69);
+            passwordInput.Name = "passwordInput";
+            passwordInput.Size = new Size(180, 27);
+            passwordInput.TabIndex = 0;
             // 
-            // label2
+            // adminPanel
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(578, 574);
-            label2.Name = "label2";
-            label2.Size = new Size(167, 15);
-            label2.TabIndex = 6;
-            label2.Text = "qua vedi i tuoi 3 merluzzi attivi";
+            adminPanel.BackColor = Color.LightSeaGreen;
+            adminPanel.Controls.Add(access);
+            adminPanel.Controls.Add(pass);
+            adminPanel.Controls.Add(passwordBox);
+            adminPanel.Location = new Point(50, 470);
+            adminPanel.Name = "adminPanel";
+            adminPanel.Size = new Size(300, 150);
+            adminPanel.TabIndex = 3;
+            adminPanel.Visible = false;
             // 
-            // label3
+            // access
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(29, 167);
-            label3.Name = "label3";
-            label3.Size = new Size(31, 15);
-            label3.TabIndex = 11;
-            label3.Text = "ELO:";
+            access.BackColor = Color.Honeydew;
+            access.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            access.ForeColor = SystemColors.ControlText;
+            access.ImageAlign = ContentAlignment.TopLeft;
+            access.Location = new Point(100, 80);
+            access.Name = "access";
+            access.Size = new Size(100, 35);
+            access.TabIndex = 4;
+            access.Text = "Confirm";
+            access.UseVisualStyleBackColor = false;
+            access.Click += access_Click;
             // 
-            // label4
+            // pass
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(29, 247);
-            label4.Name = "label4";
-            label4.Size = new Size(45, 15);
-            label4.TabIndex = 12;
-            label4.Text = "W/D/L:";
+            pass.AutoSize = true;
+            pass.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            pass.Location = new Point(60, 13);
+            pass.Name = "pass";
+            pass.Size = new Size(87, 24);
+            pass.TabIndex = 1;
+            pass.Text = "Password";
             // 
-            // label5
+            // passwordBox
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(29, 334);
-            label5.Name = "label5";
-            label5.Size = new Size(98, 15);
-            label5.TabIndex = 13;
-            label5.Text = "Valore collezione:";
+            passwordBox.Font = new Font("Sitka Small", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            passwordBox.Location = new Point(60, 40);
+            passwordBox.Name = "passwordBox";
+            passwordBox.Size = new Size(180, 27);
+            passwordBox.TabIndex = 0;
             // 
-            // Modes
+            // adminButton
+            // 
+            adminButton.BackColor = Color.Honeydew;
+            adminButton.Font = new Font("Sitka Small", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            adminButton.ForeColor = SystemColors.ControlText;
+            adminButton.ImageAlign = ContentAlignment.TopLeft;
+            adminButton.Location = new Point(125, 415);
+            adminButton.Name = "adminButton";
+            adminButton.Size = new Size(150, 50);
+            adminButton.TabIndex = 2;
+            adminButton.Text = "Admin";
+            adminButton.UseVisualStyleBackColor = false;
+            adminButton.Click += adminButton_Click;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(-92, -40);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(612, 320);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
+            // 
+            // loginButton
+            // 
+            loginButton.BackColor = Color.Honeydew;
+            loginButton.Font = new Font("Sitka Small", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            loginButton.ForeColor = SystemColors.ControlText;
+            loginButton.ImageAlign = ContentAlignment.TopLeft;
+            loginButton.Location = new Point(125, 350);
+            loginButton.Name = "loginButton";
+            loginButton.Size = new Size(150, 50);
+            loginButton.TabIndex = 1;
+            loginButton.Text = "Login";
+            loginButton.UseVisualStyleBackColor = false;
+            loginButton.Click += loginButton_Click;
+            // 
+            // Menu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.PaleTurquoise;
-            ClientSize = new Size(924, 671);
-            Controls.Add(label2);
-            Controls.Add(button4);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            ClientSize = new Size(864, 641);
             Controls.Add(panel1);
-            Name = "Modes";
-            Text = "Modes";
-            FormClosed += Modes_FormClosed;
+            Name = "Menu";
+            Text = "Menu";
             panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            loginPanel.ResumeLayout(false);
+            loginPanel.PerformLayout();
+            adminPanel.ResumeLayout(false);
+            adminPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private Panel panel1;
+        private PictureBox pictureBox1;
+        private Button loginButton;
+        private Button adminButton;
+        private Panel adminPanel;
+        private Button access;
+        private Label pass;
+        private TextBox passwordBox;
+        private Panel loginPanel;
         private Label user;
-        private Label label1;
-        private Label nameLabel;
-        private Button button2;
-        private Label label4;
-        private Label label3;
-        private Button button1;
-        private Button button3;
-        private Button button4;
-        private Label label2;
-        private Label label5;
+        private TextBox usernameInput;
+        private Button login;
+        private Label word;
+        private TextBox passwordInput;
     }
 }
