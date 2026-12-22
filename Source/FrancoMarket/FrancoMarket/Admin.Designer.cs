@@ -68,9 +68,10 @@ namespace FrancoMarket
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(727, 2);
+            pictureBox1.Location = new Point(831, 3);
+            pictureBox1.Margin = new Padding(3, 4, 3, 4);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(157, 120);
+            pictureBox1.Size = new Size(179, 160);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 1;
             pictureBox1.TabStop = false;
@@ -78,9 +79,10 @@ namespace FrancoMarket
             // createStamp
             // 
             createStamp.Font = new Font("Sitka Banner", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            createStamp.Location = new Point(250, 340);
+            createStamp.Location = new Point(286, 453);
+            createStamp.Margin = new Padding(3, 4, 3, 4);
             createStamp.Name = "createStamp";
-            createStamp.Size = new Size(130, 40);
+            createStamp.Size = new Size(149, 53);
             createStamp.TabIndex = 2;
             createStamp.Text = "Create";
             createStamp.UseVisualStyleBackColor = true;
@@ -90,19 +92,21 @@ namespace FrancoMarket
             // 
             stampValueBox.DecimalPlaces = 2;
             stampValueBox.Font = new Font("Sitka Banner", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            stampValueBox.Location = new Point(150, 250);
+            stampValueBox.Location = new Point(171, 333);
+            stampValueBox.Margin = new Padding(3, 4, 3, 4);
             stampValueBox.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             stampValueBox.Name = "stampValueBox";
-            stampValueBox.Size = new Size(165, 28);
+            stampValueBox.Size = new Size(189, 33);
             stampValueBox.TabIndex = 5;
             stampValueBox.ValueChanged += stampValueBox_ValueChanged;
             // 
             // stampCodeBox
             // 
             stampCodeBox.Font = new Font("Sitka Banner", 12F);
-            stampCodeBox.Location = new Point(150, 145);
+            stampCodeBox.Location = new Point(171, 193);
+            stampCodeBox.Margin = new Padding(3, 4, 3, 4);
             stampCodeBox.Name = "stampCodeBox";
-            stampCodeBox.Size = new Size(165, 28);
+            stampCodeBox.Size = new Size(188, 33);
             stampCodeBox.TabIndex = 9;
             stampCodeBox.TextChanged += stampCodeBox_TextChanged;
             // 
@@ -112,9 +116,9 @@ namespace FrancoMarket
             title.BackColor = Color.Maroon;
             title.Font = new Font("Sitka Small", 20.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
             title.ForeColor = Color.White;
-            title.Location = new Point(350, 40);
+            title.Location = new Point(400, 53);
             title.Name = "title";
-            title.Size = new Size(199, 39);
+            title.Size = new Size(249, 49);
             title.TabIndex = 16;
             title.Text = "Admin Editor";
             // 
@@ -132,15 +136,17 @@ namespace FrancoMarket
             panel1.Controls.Add(stampValueBox);
             panel1.Controls.Add(stampCodeBox);
             panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(450, 460);
+            panel1.Size = new Size(514, 613);
             panel1.TabIndex = 17;
             // 
             // stampPreview
             // 
-            stampPreview.Location = new Point(45, 299);
+            stampPreview.Location = new Point(51, 399);
+            stampPreview.Margin = new Padding(3, 4, 3, 4);
             stampPreview.Name = "stampPreview";
-            stampPreview.Size = new Size(150, 150);
+            stampPreview.Size = new Size(171, 200);
             stampPreview.SizeMode = PictureBoxSizeMode.Zoom;
             stampPreview.TabIndex = 21;
             stampPreview.TabStop = false;
@@ -148,18 +154,20 @@ namespace FrancoMarket
             // stampCurrencyBox
             // 
             stampCurrencyBox.Font = new Font("Sitka Banner", 12F);
-            stampCurrencyBox.Location = new Point(150, 215);
+            stampCurrencyBox.Location = new Point(171, 287);
+            stampCurrencyBox.Margin = new Padding(3, 4, 3, 4);
             stampCurrencyBox.Name = "stampCurrencyBox";
-            stampCurrencyBox.Size = new Size(165, 28);
+            stampCurrencyBox.Size = new Size(188, 33);
             stampCurrencyBox.TabIndex = 20;
             stampCurrencyBox.TextChanged += stampCurrencyBox_TextChanged;
             // 
             // stampNameBox
             // 
             stampNameBox.Font = new Font("Sitka Banner", 12F);
-            stampNameBox.Location = new Point(150, 180);
+            stampNameBox.Location = new Point(171, 240);
+            stampNameBox.Margin = new Padding(3, 4, 3, 4);
             stampNameBox.Name = "stampNameBox";
-            stampNameBox.Size = new Size(165, 28);
+            stampNameBox.Size = new Size(188, 33);
             stampNameBox.TabIndex = 19;
             stampNameBox.TextChanged += stampNameBox_TextChanged;
             // 
@@ -167,9 +175,9 @@ namespace FrancoMarket
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label10.Location = new Point(30, 250);
+            label10.Location = new Point(34, 333);
             label10.Name = "label10";
-            label10.Size = new Size(65, 28);
+            label10.Size = new Size(82, 35);
             label10.TabIndex = 18;
             label10.Text = "Value";
             // 
@@ -177,9 +185,9 @@ namespace FrancoMarket
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(30, 215);
+            label9.Location = new Point(34, 287);
             label9.Name = "label9";
-            label9.Size = new Size(99, 28);
+            label9.Size = new Size(127, 35);
             label9.TabIndex = 17;
             label9.Text = "Currency";
             // 
@@ -187,9 +195,9 @@ namespace FrancoMarket
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(30, 180);
+            label3.Location = new Point(34, 240);
             label3.Name = "label3";
-            label3.Size = new Size(68, 28);
+            label3.Size = new Size(85, 35);
             label3.TabIndex = 16;
             label3.Text = "Name";
             // 
@@ -197,9 +205,9 @@ namespace FrancoMarket
             // 
             user.AutoSize = true;
             user.Font = new Font("Sitka Small", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            user.Location = new Point(30, 145);
+            user.Location = new Point(34, 193);
             user.Name = "user";
-            user.Size = new Size(59, 28);
+            user.Size = new Size(74, 35);
             user.TabIndex = 15;
             user.Text = "Code";
             // 
@@ -217,29 +225,33 @@ namespace FrancoMarket
             panel2.Controls.Add(label11);
             panel2.Controls.Add(codWeightBox);
             panel2.Controls.Add(codNameBox);
-            panel2.Location = new Point(450, 0);
+            panel2.Location = new Point(514, 0);
+            panel2.Margin = new Padding(3, 4, 3, 4);
             panel2.Name = "panel2";
-            panel2.Size = new Size(450, 460);
+            panel2.Size = new Size(514, 613);
             panel2.TabIndex = 18;
             // 
             // codOmegaBox
             // 
+            codOmegaBox.DecimalPlaces = 2;
             codOmegaBox.Font = new Font("Sitka Banner", 12F);
             codOmegaBox.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
-            codOmegaBox.Location = new Point(126, 215);
+            codOmegaBox.Location = new Point(144, 287);
+            codOmegaBox.Margin = new Padding(3, 4, 3, 4);
             codOmegaBox.Maximum = new decimal(new int[] { 9, 0, 0, 65536 });
             codOmegaBox.Minimum = new decimal(new int[] { 5, 0, 0, -2147418112 });
             codOmegaBox.Name = "codOmegaBox";
-            codOmegaBox.Size = new Size(131, 28);
+            codOmegaBox.Size = new Size(150, 33);
             codOmegaBox.TabIndex = 42;
             codOmegaBox.ValueChanged += codOmegaBox_ValueChanged;
             // 
             // adv
             // 
             adv.Font = new Font("Sitka Banner", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            adv.Location = new Point(277, 190);
+            adv.Location = new Point(317, 253);
+            adv.Margin = new Padding(3, 4, 3, 4);
             adv.Name = "adv";
-            adv.Size = new Size(130, 31);
+            adv.Size = new Size(149, 41);
             adv.TabIndex = 41;
             adv.Text = "Advanced";
             adv.UseVisualStyleBackColor = true;
@@ -250,19 +262,21 @@ namespace FrancoMarket
             codLengthBox.DecimalPlaces = 2;
             codLengthBox.Font = new Font("Sitka Banner", 12F);
             codLengthBox.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
-            codLengthBox.Location = new Point(126, 180);
+            codLengthBox.Location = new Point(144, 240);
+            codLengthBox.Margin = new Padding(3, 4, 3, 4);
             codLengthBox.Minimum = new decimal(new int[] { 1, 0, 0, 65536 });
             codLengthBox.Name = "codLengthBox";
-            codLengthBox.Size = new Size(131, 28);
+            codLengthBox.Size = new Size(150, 33);
             codLengthBox.TabIndex = 39;
             codLengthBox.Value = new decimal(new int[] { 1, 0, 0, 65536 });
             codLengthBox.ValueChanged += codLengthBox_ValueChanged;
             // 
             // codPreview
             // 
-            codPreview.Location = new Point(250, 299);
+            codPreview.Location = new Point(286, 399);
+            codPreview.Margin = new Padding(3, 4, 3, 4);
             codPreview.Name = "codPreview";
-            codPreview.Size = new Size(150, 150);
+            codPreview.Size = new Size(171, 200);
             codPreview.SizeMode = PictureBoxSizeMode.Zoom;
             codPreview.TabIndex = 22;
             codPreview.TabStop = false;
@@ -270,9 +284,10 @@ namespace FrancoMarket
             // createCod
             // 
             createCod.Font = new Font("Sitka Banner", 14.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            createCod.Location = new Point(70, 340);
+            createCod.Location = new Point(80, 453);
+            createCod.Margin = new Padding(3, 4, 3, 4);
             createCod.Name = "createCod";
-            createCod.Size = new Size(130, 40);
+            createCod.Size = new Size(149, 53);
             createCod.TabIndex = 22;
             createCod.Text = "Create";
             createCod.UseVisualStyleBackColor = true;
@@ -282,9 +297,9 @@ namespace FrancoMarket
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Sitka Small", 14.2499981F);
-            label1.Location = new Point(20, 250);
+            label1.Location = new Point(23, 333);
             label1.Name = "label1";
-            label1.Size = new Size(80, 28);
+            label1.Size = new Size(101, 35);
             label1.TabIndex = 27;
             label1.Text = "Weight";
             // 
@@ -292,9 +307,9 @@ namespace FrancoMarket
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Sitka Small", 14.2499981F);
-            label2.Location = new Point(20, 215);
+            label2.Location = new Point(23, 287);
             label2.Name = "label2";
-            label2.Size = new Size(88, 28);
+            label2.Size = new Size(112, 35);
             label2.TabIndex = 26;
             label2.Text = "Omega3";
             // 
@@ -302,9 +317,9 @@ namespace FrancoMarket
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Sitka Small", 14.2499981F);
-            label8.Location = new Point(20, 180);
+            label8.Location = new Point(23, 240);
             label8.Name = "label8";
-            label8.Size = new Size(78, 28);
+            label8.Size = new Size(99, 35);
             label8.TabIndex = 25;
             label8.Text = "Length";
             // 
@@ -312,43 +327,46 @@ namespace FrancoMarket
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Sitka Small", 14.2499981F);
-            label11.Location = new Point(20, 145);
+            label11.Location = new Point(23, 193);
             label11.Name = "label11";
-            label11.Size = new Size(68, 28);
+            label11.Size = new Size(85, 35);
             label11.TabIndex = 24;
             label11.Text = "Name";
             // 
             // codWeightBox
             // 
             codWeightBox.Font = new Font("Sitka Banner", 12F);
-            codWeightBox.Location = new Point(126, 251);
+            codWeightBox.Location = new Point(144, 335);
+            codWeightBox.Margin = new Padding(3, 4, 3, 4);
             codWeightBox.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             codWeightBox.Name = "codWeightBox";
-            codWeightBox.Size = new Size(131, 28);
+            codWeightBox.Size = new Size(150, 33);
             codWeightBox.TabIndex = 22;
             codWeightBox.ValueChanged += codWeightBox_ValueChanged;
             // 
             // codNameBox
             // 
             codNameBox.Font = new Font("Sitka Banner", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            codNameBox.Location = new Point(126, 145);
+            codNameBox.Location = new Point(144, 193);
+            codNameBox.Margin = new Padding(3, 4, 3, 4);
             codNameBox.Name = "codNameBox";
-            codNameBox.Size = new Size(131, 28);
+            codNameBox.Size = new Size(149, 33);
             codNameBox.TabIndex = 23;
             codNameBox.TextChanged += codNameBox_TextChanged;
             // 
             // Admin
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 461);
+            ClientSize = new Size(1008, 604);
             Controls.Add(title);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(pictureBox1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximumSize = new Size(900, 500);
-            MinimumSize = new Size(900, 500);
+            Margin = new Padding(3, 4, 3, 4);
+            MaximumSize = new Size(1026, 651);
+            MinimumSize = new Size(1026, 651);
             Name = "Admin";
             Text = "Admin";
             FormClosed += Admin_FormClosed;
