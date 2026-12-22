@@ -135,7 +135,8 @@ namespace Market
         {
             //return the codes of offered francobolli separated by comma
             //check if the AI actually got them
-            List<string> sortedIDs = new List();
+            //List<string> sortedIDs = new List();
+            return "0";
 
         }
 

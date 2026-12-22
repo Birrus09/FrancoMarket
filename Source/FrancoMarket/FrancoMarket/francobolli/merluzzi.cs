@@ -107,10 +107,13 @@ namespace merluzzi
             foreach (string line in lines)
             {
                 string[] parts = line.Split(',');
-                string name = parts[0];
+                parts[2] = parts[1].Replace('.', ',');
+                parts[3] = parts[1].Replace('.', ',');
+                string name = parts[0].Trim(' ');
                 int type = int.Parse(parts[1]);
                 float accuracy = float.Parse(parts[2]);
                 float power = float.Parse(parts[3]);
+
                 List<string> status = new List<string>();
                 for (int i = 4; i < parts.Length; i++)
                 {
@@ -170,7 +173,9 @@ namespace merluzzi
             List<string> lines = new List<string>();
             foreach (Mossa m in moves)
             {
-                string line = $"{m.name},{m.type},{m.accuracy},{m.power}";
+                string accuracy = m.accuracy.ToString().Replace(',', '.');
+                string power = m.power.ToString().Replace(',', '.');
+                string line = $"{m.name},{m.type},{accuracy},{power}";
                 foreach (string status in m.status)
                 {
                     line += $",{status}";
