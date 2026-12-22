@@ -33,7 +33,6 @@ namespace FrancoMarket
         CollezioneDev coll = new CollezioneDev();
         string stampPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Francobolli.json");
 
-        ResourceManager rm = new ResourceManager("FrancoMarket.Admin", typeof(Admin).Assembly);
 
         public Admin()
         {
@@ -54,11 +53,9 @@ namespace FrancoMarket
         private void stampCodeBox_TextChanged(object sender, EventArgs e)
         {
             stampCode = stampCodeBox.Text;
-            object image = rm.GetObject(stampCode);
-
-            if (image is Image img)
+            if (File.Exists(Path.Combine(Directory.GetCurrentDirectory(), "resources", "sprites", "francobolli", $"{stampCode}.jpg")))
             {
-                stampPreview.Image = img;
+                stampPreview.Load(Path.Combine(Directory.GetCurrentDirectory(), "resources", "sprites", "francobolli", $"{stampCode}.jpg"));
             }
             else
             {
