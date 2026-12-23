@@ -30,14 +30,26 @@ namespace FrancoMarket
         float codOmega;
         float codWeight;
 
+        public List<Mossa> allMoves = new List<Mossa>();
+        public List<Mossa> mooves = new List<Mossa>();
+        public List<Merluzzo> cods = new List<Merluzzo>();
+
         CollezioneDev coll = new CollezioneDev();
         string stampPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Francobolli.json");
+        string codPath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "Merluzzi.json");
+        string movePath = Path.Combine(Directory.GetCurrentDirectory(), "resources", "mosse", "mosse.txt");
 
 
         public Admin()
         {
             InitializeComponent();
             coll.load(stampPath);
+            allMoves = merluzzi.Utility.ParseMoveFile(movePath);
+            cods = merluzzi.Utility.ParseMerluzzoFile(codPath, allMoves);
+            codName = codNameBox.Text;
+            codWeight = (float)codWeightBox.Value;
+            codLength = (float)codLengthBox.Value;
+            codOmega = (float)codOmegaBox.Value;
         }
 
         private void Admin_FormClosed(object sender, FormClosedEventArgs e)
@@ -103,6 +115,25 @@ namespace FrancoMarket
         {
             //wait until advanced cod creation (maxHealth, moves)
             //Merluzzo m = new Merluzzo(codName, codLength, codOmega, codWeight);
+            if (mooves.Count == 0)
+            {
+                MessageBox.Show("Your cod has NO moves");
+                return;
+            }
+            if (codName == null || codName == string.Empty)
+            {
+                MessageBox.Show("Your cod has NO name");
+                return;
+            }
+            Merluzzo m = new Merluzzo(mooves, codName, codLength, codWeight, codOmega, 0, 0);
+            cods.Add(m);
+            merluzzi.Utility.SaveMerluzzoFile(codPath, cods);
+            string i = "";
+            foreach (var item in cods)
+            {
+                i += $"{item.Nome}\n";
+            }
+            MessageBox.Show($"Cods:\n{i}");
         }
 
         private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -139,6 +170,7 @@ namespace FrancoMarket
         private void adv_Click(object sender, EventArgs e)
         {
             Advanced adanced = new Advanced();
+            adanced.admin = this;
             adanced.ShowDialog();
         }
     }
