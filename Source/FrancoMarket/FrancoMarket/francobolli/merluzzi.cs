@@ -131,10 +131,13 @@ namespace merluzzi
             foreach (string line in lines)
             {
                 string[] parts = line.Split(',');
+                string length = parts[1].Replace('.', ',');
+                string weight = parts[2].Replace('.', ',');
+                string omega = parts[3].Replace('.', ',');
                 string nome = parts[0];
-                float lunghezza = float.Parse(parts[1]);
-                float peso = float.Parse(parts[2]);
-                float omega3 = float.Parse(parts[3]);
+                float lunghezza = float.Parse(length);
+                float peso = float.Parse(weight);
+                float omega3 = float.Parse(omega);
                 int n = int.Parse(parts[4]);
                 int hpmax = int.Parse(parts[5]);
                 for (int i = 6; i < parts.Length; i++)
@@ -158,7 +161,11 @@ namespace merluzzi
             List<string> lines = new List<string>();
             foreach (Merluzzo m in merluzzos)
             {
-                string line = $"{m.Nome},{m.lunghezza},{m.peso},{m.omega3},{m.numerator},{m.hpmax}";
+                string weight = m.peso.ToString().Replace(',', '.');
+                string length = m.lunghezza.ToString().Replace(',', '.');
+                string omega = m.omega3.ToString().Replace(',', '.');
+
+                string line = $"{m.Nome},{length},{weight},{omega},{m.numerator},{m.hpmax}";
                 foreach (Mossa move in m.mosse)
                 {
                     line += $",{move.name}";
