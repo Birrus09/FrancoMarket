@@ -86,10 +86,10 @@ namespace FrancoMarket
         {
             int count = moves.CheckedIndices.Count;
 
-            if (e.NewValue == CheckState.Checked && count >= 3)
+            if (e.NewValue == CheckState.Checked && count >= 1)
             {
                 e.NewValue = CheckState.Unchecked;
-                MessageBox.Show("You can only select up to 3 moves");
+                MessageBox.Show("You can only select 1 move");
             }
             else
             {
